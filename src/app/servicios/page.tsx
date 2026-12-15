@@ -53,7 +53,11 @@ export default function ServiciosPage() {
                             <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
                                 Llamada gratis con mi equipo (20 min)
                             </CtaButton>
-                            <AvisoEquipoLlamada className="mt-4" />
+                            <AvisoEquipoLlamada
+                                compact
+                                className="mt-3 max-w-lg"
+                                detalle="evalúa tu caso y te orienta. Conmigo trabajas al iniciar."
+                            />
                             <Link
                                 href="#opciones"
                                 className="mt-3 flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"

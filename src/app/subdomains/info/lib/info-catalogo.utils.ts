@@ -262,7 +262,7 @@ export const EMPRESAS_CTA_INFO = {
   titulo: '¿Quieres que entrene en vivo a tu equipo comercial?',
   descripcion:
     'Inmersiones presenciales en cualquier ciudad del Perú, conferencias y el programa de Aceleración Comercial con garantía de resultados.',
-  ctaPrimarioTexto: 'Agendar llamada con mi equipo (20 min)',
+  ctaPrimarioTexto: 'Agendar llamada con mi equipo',
   ctaPrimarioHref: LLAMADA_GRATIS_URL,
   notaAsesor:
     'evalúa tu caso y te recomienda el programa ideal antes de trabajar conmigo.',

@@ -21,22 +21,21 @@ export const CtaHistoria = () => {
                     
                     {/* Opción 1: Agendar Llamada */}
                     <div className="flex flex-col items-center gap-y-4">
-                        <p className="text-base font-bold tracking-widest uppercase text-amber-300">
+                        <p className="text-base font-bold tracking-widest uppercase text-blue-200">
                             Asesoría inicial con mi equipo
                         </p>
                         <a
                             href={LLAMADA_GRATIS_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-block bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 text-xl w-full sm:w-auto"
+                            className="inline-block bg-white text-black font-bold py-3 px-6 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 text-lg w-full sm:w-auto"
                         >
-                            Llamada gratis con mi equipo (20 min)
+                            Llamada gratis con mi equipo
                         </a>
                         <AvisoEquipoLlamada
                             align="center"
-                            compact
                             className="max-w-sm"
-                            detalle="le cuentas de tu negocio, te asesora y vemos qué programa puede ayudarte."
+                            detalle="le cuentas de tu negocio, te orienta y vemos qué programa puede ayudarte."
                         />
                     </div>
 

@@ -13,17 +13,19 @@ export function LlamadaGratisCta() {
                     Cuéntanos de tu equipo. En 20 minutos sabremos si te podemos ayudar.
                 </h2>
                 <p className="mt-5 text-lg text-white/90 lg:mt-6 lg:text-xl text-balance">
-                    Una videollamada gratis, sin compromiso, con{' '}
-                    <strong className="font-bold text-white underline decoration-amber-300 decoration-2 underline-offset-4">
-                        un asesor de mi equipo
-                    </strong>
-                    . Si hay encaje, te asesora sobre qué servicio te conviene y cuánto cuesta. Si no, también te lo dice.
+                    Si hay encaje, te mostramos qué servicio te conviene y cuánto cuesta. Si no, también te lo decimos.
                 </p>
-                <AvisoEquipoLlamada variant="blue" align="center" className="mt-6" />
                 <div className="mt-8 lg:mt-10">
                     <CtaButton href={LLAMADA_GRATIS_URL} variant="inverse" className="w-full sm:w-auto">
                         Llamada gratis con mi equipo (20 min)
                     </CtaButton>
+                    <AvisoEquipoLlamada
+                        variant="blue"
+                        align="center"
+                        compact
+                        className="mt-4"
+                        detalle="evalúa tu caso y te orienta. Conmigo trabajas al iniciar."
+                    />
                     <p className="mt-3">
                         <a
                             href={WHATSAPP_URL}

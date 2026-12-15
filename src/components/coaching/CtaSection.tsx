@@ -79,8 +79,9 @@ export default function CtaSection(): React.ReactElement {
                             </a>
                             <AvisoEquipoLlamada
                                 align="center"
-                                className="mt-5"
-                                detalle="evalúa tu caso, te orienta y valida tu ingreso al programa. Una vez dentro, las sesiones de Coaching 1:1 sí son directamente conmigo."
+                                compact
+                                className="mt-4"
+                                detalle="evalúa tu caso, te orienta y valida tu ingreso. Las sesiones del Coaching 1:1 son directamente conmigo."
                             />
                         </div>
 
