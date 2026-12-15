@@ -475,8 +475,8 @@ export function DossierClient({ empresa }: Props) {
               <AvisoEquipoLlamada
                 align="center"
                 className="mt-5"
-                titulo="Reunión con un asesor del equipo de Hugo"
-                detalle="resuelve tus dudas sobre esta propuesta, coordina fechas y gestiona la firma e inicio del programa con Hugo."
+                titulo="Te atiende un asesor del equipo de Hugo"
+                detalle="resuelve tus dudas sobre esta propuesta, coordina fechas y gestiona la firma e inicio del programa."
               />
             </div>
           </div>

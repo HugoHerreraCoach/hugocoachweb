@@ -122,7 +122,7 @@ export function SystemSection() {
             <AvisoEquipoLlamada
               align="center"
               className="mt-5"
-              detalle="revisa tu operación comercial, te orienta sobre el programa y confirma si hay encaje antes de iniciar con Hugo."
+              detalle="revisa tu operación comercial, te orienta sobre el programa y confirma si hay encaje antes de empezar a trabajar conmigo."
             />
           </div>
         </AnimatedOpacity>

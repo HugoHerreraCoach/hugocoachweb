@@ -16,7 +16,7 @@ interface Paso {
 const pasos: Paso[] = [
     {
         titulo: 'Llamada gratis de 20 min con mi equipo',
-        texto: 'Te atiende un asesor de mi equipo (no directamente con Hugo): te escucha, te asesora y te dice qué servicio te conviene y cuánto cuesta.',
+        texto: 'Te atiende un asesor de mi equipo: escucha tu caso, te orienta sobre qué servicio te conviene y te da la inversión exacta.',
         icono: '/images/home/iconos/paso-llamada.png',
     },
     {

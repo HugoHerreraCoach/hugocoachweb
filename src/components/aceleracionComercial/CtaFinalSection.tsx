@@ -52,7 +52,7 @@ export function CtaFinalSection() {
           <AvisoEquipoLlamada
             align="center"
             className="mt-6"
-            detalle="evalúa tu empresa, te asesora sobre la viabilidad del programa y te indica los pasos para trabajar directamente con Hugo."
+            detalle="evalúa tu empresa, te orienta sobre la viabilidad del programa y coordina los pasos para empezar a trabajar conmigo."
           />
         </AnimatedOpacity>
       </div>

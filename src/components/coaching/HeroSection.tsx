@@ -48,7 +48,7 @@ export default function HeroSection() {
                     <AvisoEquipoLlamada
                         align="center"
                         className="mt-5"
-                        detalle="evalúa tu caso, te asesora y confirma si el Coaching 1:1 es para ti. Las sesiones pagadas del programa sí son directamente con Hugo."
+                        detalle="evalúa tu caso, te orienta y confirma si el Coaching 1:1 es para ti. Una vez dentro del programa, las sesiones sí son directamente conmigo."
                     />
                 </div>
             </div>

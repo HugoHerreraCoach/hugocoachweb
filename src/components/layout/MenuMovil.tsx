@@ -265,7 +265,7 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
 
       <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-slate-800 bg-black px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
         <p className="rounded-lg border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-center text-xs font-medium text-amber-100">
-          <strong className="font-bold text-amber-300">Atendida por un asesor de mi equipo</strong> (no directamente con Hugo)
+          <strong className="font-bold text-amber-300">Te atiende un asesor de mi equipo</strong> · Videollamada gratuita de 20 min
         </p>
         <div className="flex items-center gap-3">
           <Link

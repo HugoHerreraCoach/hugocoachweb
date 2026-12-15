@@ -46,7 +46,7 @@ const questions = [
     {
         id: 4,
         question: "¿La asesoría personalizada tiene algún costo y quién la atiende?",
-        answer: "La asesoría inicial no tiene costo, pero es solo para quienes califican, y la atiende un asesor especializado del equipo de Hugo Herrera (no Hugo directamente).\n\nEstá dirigida a dueños de negocio que ya adquirieron el libro Líder Experto y están listos para aplicar lo aprendido con su equipo.\n\nEn la sesión, el asesor analiza tu caso, te orienta sobre cómo destrabar tus ventas y te recomienda el servicio o programa adecuado.\n\nSi quieres postular, completa el formulario de aplicación y, si cumples con los criterios, te contactaremos por correo o WhatsApp para coordinar la reunión."
+        answer: "La asesoría inicial es gratuita, pero es solo para quienes califican, y te atiende un asesor especializado del equipo de Hugo Herrera.\n\nEstá dirigida a dueños de negocio que ya adquirieron el libro Líder Experto y están listos para aplicar lo aprendido con su equipo.\n\nEn la sesión, el asesor analiza tu caso, te orienta sobre cómo destrabar tus ventas y te recomienda el servicio o programa adecuado.\n\nSi quieres postular, completa el formulario de aplicación y, si cumples con los criterios, te contactaremos por correo o WhatsApp para coordinar la reunión."
     },
 ];
 
@@ -173,8 +173,8 @@ export default function GraciasStart() {
                     variant="light"
                     align="center"
                     className="my-4 w-full max-w-2xl"
-                    titulo="Importante: reunión con un asesor del equipo de Hugo Herrera"
-                    detalle="te escucha, asesora tu caso para detectar qué frena a tu equipo y te recomienda el programa ideal para tu negocio. Con Hugo trabajas directamente al contratar un servicio."
+                    titulo="Te atiende un asesor del equipo de Hugo Herrera"
+                    detalle="escucha tu caso, te orienta para detectar qué frena a tu equipo y te recomienda el programa ideal para tu negocio."
                 />
                 <Link
                     target="_blank"

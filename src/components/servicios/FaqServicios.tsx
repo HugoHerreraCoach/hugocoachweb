@@ -16,12 +16,12 @@ const programa = serviciosEmpresas.find((s) => s.id === 'aceleracion-comercial')
 const preguntas: PreguntaFaq[] = [
     {
         pregunta: '¿La llamada gratis de 20 minutos es con Hugo?',
-        respuesta: `No. La videollamada gratuita de 20 minutos es con un asesor de mi equipo (no directamente con Hugo): analiza tu situación, te asesora y te recomienda el programa ideal con sus precios. Si buscas trabajar directamente con Hugo desde la primera reunión, el servicio de entrada es la Sesión Estratégica de 2 horas (${formatUsd(PRECIOS.sesionEstrategica)}).`,
+        respuesta: `No, te atiende un asesor de mi equipo: analiza tu situación, te orienta y te recomienda el programa ideal con sus precios. Si prefieres empezar directamente conmigo desde la primera reunión, el servicio de entrada es la Sesión Estratégica de 2 horas (${formatUsd(PRECIOS.sesionEstrategica)}).`,
         abiertaPorDefecto: true,
     },
     {
         pregunta: '¿Cuál me conviene si no sé por dónde empezar?',
-        respuesta: `Agenda la llamada gratis de 20 minutos con un asesor de mi equipo: te escucha, te orienta y te recomienda un servicio. Si prefieres un plan claro directamente con Hugo antes de decidir, la Sesión Estratégica (${formatUsd(PRECIOS.sesionEstrategica)}, 2 horas por videollamada) es el primer paso.`,
+        respuesta: `Agenda la llamada gratis de 20 minutos con un asesor de mi equipo: te escucha, te orienta y te recomienda un servicio. Si prefieres armar un plan directamente conmigo antes de decidir, la Sesión Estratégica (${formatUsd(PRECIOS.sesionEstrategica)}, 2 horas por videollamada) es el primer paso.`,
     },
     {
         pregunta: '¿Para qué sirve la Sesión Estratégica?',

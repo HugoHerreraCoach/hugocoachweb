@@ -8,7 +8,7 @@ const preguntas: PreguntaFaq[] = [
     {
         pregunta: '¿La llamada gratis es con Hugo?',
         respuesta:
-            'No. La videollamada gratuita de 20 minutos es con un asesor de mi equipo (no directamente con Hugo). El asesor escucha tu caso, te orienta sobre qué servicio te conviene y te indica precios y pasos. Con Hugo trabajas directamente al contratar cualquiera de los servicios de pago.',
+            'No, te atiende un asesor de mi equipo. Escucha tu caso, te orienta sobre qué servicio necesita tu empresa y te indica precios y pasos. Conmigo trabajas directamente cuando inicias cualquiera de los servicios de pago.',
         abiertaPorDefecto: true,
     },
     {

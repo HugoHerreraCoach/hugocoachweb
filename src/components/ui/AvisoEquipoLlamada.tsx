@@ -1,6 +1,6 @@
 // src/components/ui/AvisoEquipoLlamada.tsx
 // Aviso destacado junto a cada botón de agenda gratuita: aclara de forma visible
-// que la reunión inicial la atiende un asesor del equipo (no Hugo directamente).
+// que la reunión inicial la atiende un asesor del equipo.
 
 import { Users } from 'lucide-react';
 
@@ -18,11 +18,11 @@ export interface AvisoEquipoLlamadaProps {
     className?: string;
 }
 
-const DEFAULT_TITULO = 'Reunión con un asesor de mi equipo';
+const DEFAULT_TITULO = 'Te atiende un asesor de mi equipo';
 const DEFAULT_DETALLE =
-    'te escucha, asesora tu caso y te recomienda la mejor opción para tu negocio. Con Hugo trabajas directamente al contratar un servicio.';
+    'revisa tu caso, te orienta y te recomienda el programa ideal. Conmigo trabajas directamente al iniciar tu servicio.';
 const DEFAULT_DETALLE_COMPACT =
-    'te asesora según tu caso y te muestra la mejor opción. Con Hugo trabajas al contratar.';
+    'evalúa tu caso y te orienta sobre el servicio ideal antes de trabajar conmigo.';
 
 const containerStyles = {
     dark: 'border-amber-400/45 bg-amber-400/10 text-amber-50',
@@ -40,12 +40,6 @@ const titleStyles = {
     dark: 'text-amber-300',
     blue: 'text-amber-300',
     light: 'text-amber-900',
-} as const;
-
-const parentheticalStyles = {
-    dark: 'text-white',
-    blue: 'text-white',
-    light: 'text-slate-900',
 } as const;
 
 const detailStyles = {
@@ -82,8 +76,7 @@ export function AvisoEquipoLlamada({
                 <Users className={compact ? 'h-3.5 w-3.5' : 'h-4 w-4'} />
             </span>
             <p className="min-w-0">
-                <strong className={`font-bold ${titleStyles[variant]}`}>{titulo}</strong>{' '}
-                <strong className={`font-semibold ${parentheticalStyles[variant]}`}>(no directamente con Hugo):</strong>{' '}
+                <strong className={`font-bold ${titleStyles[variant]}`}>{titulo}:</strong>{' '}
                 <span className={detailStyles[variant]}>{textoDetalle}</span>
             </p>
         </div>
