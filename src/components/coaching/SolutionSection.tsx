@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 export default function SolutionSection() {
     return (
@@ -42,14 +44,20 @@ export default function SolutionSection() {
                         </div>
 
                         {/* Llamada a la Acción (CTA) */}
-                        <div className="mt-10 flex justify-center lg:justify-start">
+                        <div className="mt-10 flex flex-col items-center lg:items-start">
                             <Link
-                                href="https://calendly.com/hugoherrera-coach/agendar-videollamada" // Asegúrate de que esta ruta sea la correcta
+                                href={LLAMADA_GRATIS_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="inline-flex items-center justify-center gap-2 rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc] px-8 py-3 text-xl font-semibold text-white shadow-lg"
                             >
-                                CONSTRUIR MI SISTEMA
+                                AGENDAR CON MI EQUIPO
                                 <ArrowRight className="h-5 w-5" />
                             </Link>
+                            <AvisoEquipoLlamada
+                                className="mt-4"
+                                detalle="evalúa tu situación actual, te orienta y te indica cómo ingresar al programa de Coaching 1:1 con Hugo."
+                            />
                         </div>
                     </div>
                 </div>

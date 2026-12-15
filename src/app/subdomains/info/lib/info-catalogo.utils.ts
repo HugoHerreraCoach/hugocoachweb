@@ -262,9 +262,10 @@ export const EMPRESAS_CTA_INFO = {
   titulo: '¿Quieres que entrene en vivo a tu equipo comercial?',
   descripcion:
     'Inmersiones presenciales en cualquier ciudad del Perú, conferencias y el programa de Aceleración Comercial con garantía de resultados.',
-  ctaPrimarioTexto: 'Agendar llamada gratis de 20 min',
+  ctaPrimarioTexto: 'Agendar llamada con mi equipo (20 min)',
   ctaPrimarioHref: LLAMADA_GRATIS_URL,
-  notaAsesor: 'Videollamada sin compromiso con un asesor de mi equipo.',
+  notaAsesor:
+    'te asesora según tu caso y te recomienda la mejor opción. Con Hugo trabajas al contratar.',
   ctaSecundarioTexto: 'Ver servicios y precios para empresas',
   ctaSecundarioHref: 'https://hugoherreracoach.com/servicios/aceleracion-comercial',
 } as const;

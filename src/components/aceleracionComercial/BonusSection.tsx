@@ -25,7 +25,7 @@ export function BonusSection() {
 
               <p className="mt-5 lg:mt-6 text-lg lg:text-xl leading-[1.6] text-slate-300 text-balance">
                 Tus vendedores no deberían perder tiempo respondiendo preguntas repetitivas.
-                Si calificas tras nuestra sesión de validación, incluyo el diseño de un{' '}
+                Si calificas tras tu llamada de evaluación con un asesor de mi equipo, incluyo el diseño de un{' '}
                 <span className="font-semibold text-white">
                   asistente inteligente para tu WhatsApp
                 </span>{' '}

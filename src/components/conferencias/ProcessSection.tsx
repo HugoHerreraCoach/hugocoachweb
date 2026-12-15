@@ -14,7 +14,7 @@ interface Phase {
 
 // --- DATOS CENTRALIZADOS ---
 const processPhases: Phase[] = [
-  { phase: 1, title: 'Hablamos de tu equipo', Icon: CalendarCheck, description: 'Agendas una videollamada gratis de 20 minutos con un asesor de mi equipo. Le cuentas tu situación y vemos si mi método es lo que tu equipo necesita.' },
+  { phase: 1, title: 'Llamada inicial con mi equipo', Icon: CalendarCheck, description: 'Agendas una videollamada gratis de 20 minutos con un asesor de mi equipo (no directamente con Hugo). Te escucha, asesora tu caso y te indica si mi método y formato son lo que tu equipo necesita.' },
   { phase: 2, title: 'Reservamos la fecha', Icon: FilePenLine, description: 'Te envío un contrato simple. Con tu aprobación, bloqueamos la fecha y preparo el plan para tu equipo.' },
   { phase: 3, title: 'Lo hacemos en tu evento', Icon: Presentation, description: 'Hago el plan en tu evento. No es una charla: tu equipo practica y recibe herramientas para vender.' },
   { phase: 4, title: 'Seguimiento después', Icon: TrendingUp, description: 'Durante 15 días tu equipo me escribe sus dudas, para que lo aprendido se use y se note en las ventas.' },

@@ -4,6 +4,7 @@ import Image from "next/image"
 import VideoPlayer from "@liderexperto/components/VideoPlayer"
 import { useState, useEffect } from 'react'; 
 import Link from "next/link";
+import { AvisoEquipoLlamada } from "@/components/ui/AvisoEquipoLlamada";
 import { CHECKOUT_STORAGE_KEY, COMPRADOR_STORAGE_KEY } from "@liderexperto/constants/checkout";
 
 // Meta Ads tracking
@@ -44,8 +45,8 @@ const questions = [
     },
     {
         id: 4,
-        question: "¿La asesoría personalizada tiene algún costo?",
-        answer: "No. La asesoría no tiene costo, pero es solo para quienes califican.\n\nEstá dirigida a dueños de negocio que ya adquirieron el libro Líder Experto y están listos para aplicar lo aprendido con su equipo.\n\nSi quieres acceder, completa el formulario de aplicación.\n\nEvaluaremos tu caso y, si cumples con los criterios, te contactaremos por correo o WhatsApp para coordinar la sesión."
+        question: "¿La asesoría personalizada tiene algún costo y quién la atiende?",
+        answer: "La asesoría inicial no tiene costo, pero es solo para quienes califican, y la atiende un asesor especializado del equipo de Hugo Herrera (no Hugo directamente).\n\nEstá dirigida a dueños de negocio que ya adquirieron el libro Líder Experto y están listos para aplicar lo aprendido con su equipo.\n\nEn la sesión, el asesor analiza tu caso, te orienta sobre cómo destrabar tus ventas y te recomienda el servicio o programa adecuado.\n\nSi quieres postular, completa el formulario de aplicación y, si cumples con los criterios, te contactaremos por correo o WhatsApp para coordinar la reunión."
     },
 ];
 
@@ -166,8 +167,15 @@ export default function GraciasStart() {
                 <p className="font-montserrat font-medium text-xl md:text-2xl py-4 md:px-8 leading-!1.2]">
                     Hemos aperturado <span className="font-bold">10 cupos por semana</span> para sesiones 1 a 1 con dueños de negocio que acaban de adquirir el libro Líder Experto.<br/><br/>
                     Estas asesorías son <span className="font-bold underline">GRATUITAS</span> por ahora y están enfocadas en ayudarte a <span className="font-bold">detectar por qué tu equipo no está vendiendo como debería…</span> y cómo solucionarlo.<br/><br/>
-                    Si estás comprometido con mejorar y estás listo para aplicar lo aprendido, puedes postular aquí para tener una <span className="font-bold">sesión personalizada con Hugo Herrera</span> o con un miembro de su equipo. 
+                    Si estás comprometido con mejorar y estás listo para aplicar lo aprendido, puedes postular aquí para tener una <span className="font-bold">sesión personalizada 1 a 1 con un asesor especializado del equipo de Hugo Herrera</span>.
                 </p>
+                <AvisoEquipoLlamada
+                    variant="light"
+                    align="center"
+                    className="my-4 w-full max-w-2xl"
+                    titulo="Importante: reunión con un asesor del equipo de Hugo Herrera"
+                    detalle="te escucha, asesora tu caso para detectar qué frena a tu equipo y te recomienda el programa ideal para tu negocio. Con Hugo trabajas directamente al contratar un servicio."
+                />
                 <Link
                     target="_blank"
                     rel="noopener noreferrer"
@@ -176,7 +184,7 @@ export default function GraciasStart() {
                     className="bg-[#0FBA72] flex items-center px-4 py-4 my-2 rounded-lg mx-auto cursor-pointer border-b-6 border-[#01A25E]"
                 >
                     <button className="font-barlow-condensed font-bold text-3xl md:text-3xl lg:text-4xl text-white leading-[1.2] cursor-pointer">
-                        Quiero postular a la asesoría gratuita
+                        Postular a la asesoría con el equipo
                     </button>
                 </Link>
                 <p className="font-montserrat font-medium text-xl md:text-2xl py-4 md:px-8 leading-!1.2] text-center">

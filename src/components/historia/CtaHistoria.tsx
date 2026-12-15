@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 export const CtaHistoria = () => {
@@ -20,8 +21,8 @@ export const CtaHistoria = () => {
                     
                     {/* Opción 1: Agendar Llamada */}
                     <div className="flex flex-col items-center gap-y-4">
-                        <p className="text-base font-bold tracking-widest uppercase text-gray-400">
-                            Para hablar con alguien hoy
+                        <p className="text-base font-bold tracking-widest uppercase text-amber-300">
+                            Asesoría inicial con mi equipo
                         </p>
                         <a
                             href={LLAMADA_GRATIS_URL}
@@ -29,11 +30,14 @@ export const CtaHistoria = () => {
                             rel="noopener noreferrer"
                             className="inline-block bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform hover:scale-105 text-xl w-full sm:w-auto"
                         >
-                            Llamada gratis de 20 min
+                            Llamada gratis con mi equipo (20 min)
                         </a>
-                        <p className="text-lg text-gray-400 max-w-sm">
-                            Si estás listo para actuar, agenda 20 minutos con un asesor de mi equipo. Le cuentas de tu negocio y vemos si podemos ayudarte.
-                        </p>
+                        <AvisoEquipoLlamada
+                            align="center"
+                            compact
+                            className="max-w-sm"
+                            detalle="le cuentas de tu negocio, te asesora y vemos qué programa puede ayudarte."
+                        />
                     </div>
 
                     {/* Opción 2: Obtener Libro Físico (CORREGIDO) */}

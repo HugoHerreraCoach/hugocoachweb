@@ -3,9 +3,9 @@
 import { SlidersHorizontal, Users, ShieldCheck } from 'lucide-react';
 import type { ElementType } from 'react';
 import { AnimatedOpacity } from '@/components/ui/AnimatedOpacity';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 import Link from 'next/link';
-
-const CALENDLY_URL = 'https://calendly.com/hugoherrera-coach/agendar-videollamada';
 
 interface Phase {
   number: string;
@@ -112,13 +112,18 @@ export function SystemSection() {
         <AnimatedOpacity>
           <div className="mt-14 text-center">
             <Link
-              href={CALENDLY_URL}
+              href={LLAMADA_GRATIS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-6 lg:px-8 py-3.5 lg:py-4 text-base lg:text-lg font-bold text-white shadow-lg shadow-[#0a4afc]/25 transition-all duration-500 hover:from-[#153eb5] hover:to-[#0a4afc] hover:scale-105"
             >
-              Agendar Auditoría de Viabilidad
+              Agendar Evaluación con mi Equipo
             </Link>
+            <AvisoEquipoLlamada
+              align="center"
+              className="mt-5"
+              detalle="revisa tu operación comercial, te orienta sobre el programa y confirma si hay encaje antes de iniciar con Hugo."
+            />
           </div>
         </AnimatedOpacity>
       </div>

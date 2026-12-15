@@ -26,8 +26,8 @@ import {
   VALOR_TOTAL_PROGRAMA_ACELERACION,
   formatUsd,
 } from '@/lib/precios-servicios';
-
-const CALENDLY_URL = 'https://calendly.com/hugoherrera-coach/agendar-videollamada';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 interface Props {
   empresa: string;
@@ -465,13 +465,19 @@ export function DossierClient({ empresa }: Props) {
             {/* CTA */}
             <div className="mt-10 text-center" data-no-print>
               <Link
-                href={CALENDLY_URL}
+                href={LLAMADA_GRATIS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-6 lg:px-8 py-3.5 lg:py-4 text-base lg:text-lg font-bold text-white shadow-lg shadow-[#0a4afc]/25 transition-all duration-500 hover:from-[#153eb5] hover:to-[#0a4afc] hover:scale-105"
               >
-                Agendar Sesión de Cierre
+                Agendar Llamada con Nuestro Equipo
               </Link>
+              <AvisoEquipoLlamada
+                align="center"
+                className="mt-5"
+                titulo="Reunión con un asesor del equipo de Hugo"
+                detalle="resuelve tus dudas sobre esta propuesta, coordina fechas y gestiona la firma e inicio del programa con Hugo."
+              />
             </div>
           </div>
         </section>

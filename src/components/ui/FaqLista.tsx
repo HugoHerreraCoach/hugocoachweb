@@ -6,6 +6,8 @@ import { ChevronDown } from 'lucide-react';
 export interface PreguntaFaq {
     pregunta: string;
     respuesta: string;
+    /** Abre esta pregunta al cargar la página (útil para aclaraciones críticas antes de agendar). */
+    abiertaPorDefecto?: boolean;
 }
 
 interface FaqListaProps {
@@ -17,7 +19,7 @@ export function FaqLista({ preguntas, className = '' }: FaqListaProps) {
     return (
         <div className={`divide-y divide-slate-800 border-y border-slate-800 ${className}`}>
             {preguntas.map((item) => (
-                <details key={item.pregunta} className="group">
+                <details key={item.pregunta} open={item.abiertaPorDefecto} className="group">
                     <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-white marker:hidden [&::-webkit-details-marker]:hidden">
                         {item.pregunta}
                         <ChevronDown

@@ -4,10 +4,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { IconoPng } from '@/components/ui/IconoPng';
 import { Precio } from '@/components/ui/Precio';
-import type { ServicioEmpresa } from '@/lib/servicios';
+import { LLAMADA_GRATIS_URL, type ServicioEmpresa } from '@/lib/servicios';
 
 const ICONO_BONO = '/images/home/iconos/meta-regalo.png';
 
@@ -34,6 +35,7 @@ export function ServicioCard({
 }: ServicioCardProps) {
     const { id, nombre, para, monto, unidad, incluye, nota, bono, garantia, escasez, cta, ctaHref, destacado, icono } = servicio;
     const isWide = layout === 'wide';
+    const esLlamadaGratis = ctaHref === LLAMADA_GRATIS_URL;
 
     const encabezado = (
         <div>
@@ -145,6 +147,7 @@ export function ServicioCard({
                             <CtaButton href={ctaHref} className="w-full lg:w-auto">
                                 {cta}
                             </CtaButton>
+                            {esLlamadaGratis && <AvisoEquipoLlamada compact className="mt-3" />}
                             {verMasHref && (
                                 <Link
                                     href={verMasHref}
@@ -165,6 +168,7 @@ export function ServicioCard({
                     <CtaButton href={ctaHref} className="mt-6 w-full">
                         {cta}
                     </CtaButton>
+                    {esLlamadaGratis && <AvisoEquipoLlamada compact className="mt-3" />}
                 </>
             )}
         </article>

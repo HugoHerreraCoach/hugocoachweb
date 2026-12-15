@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import BarraLlamadaMovil from '@/components/home/BarraLlamadaMovil';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { IconoPng } from '@/components/ui/IconoPng';
 import { FaqServicios } from '@/components/servicios/FaqServicios';
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 const confianza = [
     { icono: '/images/home/iconos/meta-viaje.png', texto: 'Todo incluido en el Perú' },
     { icono: '/images/home/iconos/meta-garantia.png', texto: 'Garantía +10% en el programa' },
-    { icono: '/images/home/iconos/meta-calendario.png', texto: 'Llamada gratis de 20 min' },
+    { icono: '/images/home/iconos/meta-calendario.png', texto: 'Llamada gratis de 20 min con mi equipo' },
 ];
 
 const programa = serviciosEmpresas.find((s) => s.id === 'aceleracion-comercial')!;
@@ -50,11 +51,12 @@ export default function ServiciosPage() {
 
                         <div className="mt-6 lg:mt-10">
                             <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
-                                Llamada gratis de 20 min
+                                Llamada gratis con mi equipo (20 min)
                             </CtaButton>
+                            <AvisoEquipoLlamada className="mt-4" />
                             <Link
                                 href="#opciones"
-                                className="mt-2 flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"
+                                className="mt-3 flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"
                             >
                                 Ver las 5 opciones
                                 <ArrowRight size={16} className="rotate-90" aria-hidden="true" />

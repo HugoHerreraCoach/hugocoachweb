@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUpRight, Building2 } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import {
   CONEXIGO_SHOWCASE_INFO,
   EMPRESAS_CTA_INFO,
@@ -31,19 +32,21 @@ export default function CtaSection(): React.ReactElement {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center lg:mt-0 lg:flex-col lg:items-end lg:flex-shrink-0">
+            <div className="mt-6 flex flex-col items-stretch gap-3 lg:mt-0 lg:w-[360px] lg:flex-shrink-0 lg:items-end">
               <a
                 href={EMPRESAS_CTA_INFO.ctaPrimarioHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="info-tap-target info-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0a4afc] pl-6 pr-5 py-3 text-sm font-bold text-white hover:bg-[#0b3ccf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] sm:text-base"
+                className="info-tap-target info-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0a4afc] pl-6 pr-5 py-3 text-sm font-bold text-white hover:bg-[#0b3ccf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] sm:text-base lg:w-full"
               >
                 <span>{EMPRESAS_CTA_INFO.ctaPrimarioTexto}</span>
                 <ArrowUpRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
               </a>
-              <p className="text-center text-xs text-slate-400 lg:text-right">
-                {EMPRESAS_CTA_INFO.notaAsesor}
-              </p>
+              <AvisoEquipoLlamada
+                compact
+                className="w-full"
+                detalle={EMPRESAS_CTA_INFO.notaAsesor}
+              />
               <a
                 href={EMPRESAS_CTA_INFO.ctaSecundarioHref}
                 target="_blank"

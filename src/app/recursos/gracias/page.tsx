@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, useEffect } from 'react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 function GraciasContent() {
     const searchParams = useSearchParams();
@@ -35,10 +37,10 @@ function GraciasContent() {
     };
 
     const contenidoDueño = {
-        puente: 'La herramienta que está en camino te da una solución específica. Pero las soluciones aisladas no escalan negocios; los sistemas completos, sí. El siguiente paso es diseñar la arquitectura completa.',
-        ctaTitulo: '¿Viste el Problema? Ahora Construyamos la Solución',
-        ctaBotonTexto: 'Agendar Sesión Estratégica Gratuita',
-        ctaEnlace: 'https://calendly.com/hugoherrera-coach/agendar-videollamada'
+        puente: 'La herramienta que está en camino te da una solución específica. Pero las soluciones aisladas no escalan negocios; los sistemas completos, sí. El siguiente paso es revisar tu caso con un asesor de mi equipo para recomendarte la mejor ruta.',
+        ctaTitulo: '¿Viste el Problema? Agenda una Evaluación Gratuita con mi Equipo',
+        ctaBotonTexto: 'Agendar Llamada Gratis con mi Equipo (20 min)',
+        ctaEnlace: LLAMADA_GRATIS_URL
     };
 
     const esVendedor = recurso === 'objeciones' || recurso === 'preguntas'|| recurso === 'seguimiento';
@@ -83,10 +85,13 @@ function GraciasContent() {
                         href={contenido.ctaEnlace}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+                        className="mt-4 inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
                     >
                         {contenido.ctaBotonTexto}
                     </Link>
+                    {!esVendedor && (
+                        <AvisoEquipoLlamada align="center" className="mt-5" />
+                    )}
                 </div>
 
             </div>

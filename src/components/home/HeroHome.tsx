@@ -4,6 +4,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { TRAYECTORIA } from '@/lib/evento';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
@@ -45,14 +46,12 @@ export default function HeroHome() {
 
                     <div className="mt-6 lg:mt-10">
                         <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
-                            Llamada gratis de 20 min
+                            Llamada gratis con mi equipo (20 min)
                         </CtaButton>
-                        <p className="mt-3 text-sm text-slate-400">
-                            Videollamada gratis con un asesor de mi equipo. Sin compromiso.
-                        </p>
+                        <AvisoEquipoLlamada className="mt-4" />
                         <Link
                             href="/servicios"
-                            className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"
+                            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"
                         >
                             Ver servicios y precios
                             <ArrowRight size={16} aria-hidden="true" />

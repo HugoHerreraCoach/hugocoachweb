@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { CircleCheck } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 
 export default function CtaSection() {
   return (
@@ -23,7 +24,8 @@ export default function CtaSection() {
           Tu proceso de ventas, hecho software.
         </h2>
         <p className="mt-6 text-xl lg:text-2xl leading-[1.4] text-slate-200 text-balance">
-          Agenda una sesión estratégica gratuita donde diseñaremos:
+          Agenda una videollamada gratuita de evaluación con{' '}
+          <strong className="font-bold text-amber-300">un asesor de mi equipo</strong> donde revisaremos:
         </p>
         
         <ul className="mt-8 inline-block max-w-2xl space-y-4 text-left mx-auto">
@@ -51,10 +53,16 @@ export default function CtaSection() {
           <Link
             href="https://calendly.com/hugoherrerateam-imtt/30min"
             target="_blank"
-            className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+            rel="noopener noreferrer"
+            className="inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
           >
-            Agendar Sesión Estratégica
+            Agendar evaluación con mi equipo
           </Link>
+          <AvisoEquipoLlamada
+            align="center"
+            className="mt-5"
+            detalle="evalúa tus cuellos de botella, te asesora sobre la arquitectura ideal y te presenta el alcance y la inversión."
+          />
         </div>
       </div>
     </section>

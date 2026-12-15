@@ -14,6 +14,7 @@ const yesItems: FilterItem[] = [
 ];
 
 const noItems: FilterItem[] = [
+  { text: 'Buscas una reunión o consultoría gratuita directa con Hugo (la llamada inicial es con un asesor de mi equipo).' },
   { text: 'Buscas una pastilla mágica sin trabajar.' },
   { text: 'Tu producto no tiene demanda en el mercado.' },
   { text: 'No estás dispuesto a invertir en tu negocio.' },
