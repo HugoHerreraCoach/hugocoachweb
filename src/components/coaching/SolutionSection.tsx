@@ -56,7 +56,7 @@ export default function SolutionSection() {
                             </Link>
                             <AvisoEquipoLlamada
                                 className="mt-4"
-                                detalle="evalúa tu situación actual, te orienta y te indica cómo ingresar al programa de Coaching 1:1 con Hugo."
+                                detalle="evalúa tu situación actual, te orienta y te indica cómo ingresar al programa de Coaching 1:1 conmigo."
                             />
                         </div>
                     </div>

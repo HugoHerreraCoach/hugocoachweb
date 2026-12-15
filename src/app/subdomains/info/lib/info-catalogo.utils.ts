@@ -265,7 +265,7 @@ export const EMPRESAS_CTA_INFO = {
   ctaPrimarioTexto: 'Agendar llamada con mi equipo (20 min)',
   ctaPrimarioHref: LLAMADA_GRATIS_URL,
   notaAsesor:
-    'te asesora según tu caso y te recomienda la mejor opción. Con Hugo trabajas al contratar.',
+    'evalúa tu caso y te recomienda el programa ideal antes de trabajar conmigo.',
   ctaSecundarioTexto: 'Ver servicios y precios para empresas',
   ctaSecundarioHref: 'https://hugoherreracoach.com/servicios/aceleracion-comercial',
 } as const;

@@ -61,7 +61,7 @@ export function HeroSection() {
             <AvisoEquipoLlamada
               align="center"
               className="mt-5"
-              detalle="evalúa tu equipo comercial, te asesora sobre si calificas al programa y revisa fechas e inversión. Con Hugo trabajas directamente durante la inmersión."
+              detalle="evalúa tu equipo comercial, te orienta sobre si calificas al programa y revisa fechas e inversión. Conmigo trabajas directamente durante la inmersión."
             />
           </div>
 
