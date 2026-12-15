@@ -3,6 +3,8 @@
 import { Check, Rocket } from 'lucide-react';
 import Link from 'next/link';
 import React from 'react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 // La interfaz y el array de datos se mantienen para seguir las buenas prácticas de TypeScript.
 interface Deliverable {
@@ -64,20 +66,25 @@ export default function CtaSection(): React.ReactElement {
                             Trabajo con un máximo de 4 vendedores por mes para atender a cada uno de forma personal.
                         </p>
 
-                        <div className="mt-6 mb-12">
+                        <div className="mt-6 mb-10">
                             <a
-                                href="https://calendly.com/hugoherrera-coach/agendar-videollamada"
+                                href={LLAMADA_GRATIS_URL}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-xl lg:text-2xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+                                className="inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-xl lg:text-2xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
                             >
                                 <span className="text-xl tracking-wide">
-                                    APLICAR AHORA Y CONSTRUIR MI FUTURO
+                                    APLICAR EN LLAMADA CON MI EQUIPO
                                 </span>
                             </a>
+                            <AvisoEquipoLlamada
+                                align="center"
+                                className="mt-5"
+                                detalle="evalúa tu caso, te orienta y valida tu ingreso al programa. Las sesiones del Coaching 1:1 sí son directamente con Hugo."
+                            />
                         </div>
 
-                        <p className="-mt-6 mb-10 text-lg text-slate-400">
+                        <p className="mb-10 text-lg text-slate-400">
                             ¿Tienes un equipo de 4 a 20 vendedores?{' '}
                             <Link href="/servicios#coaching-equipos" className="font-semibold text-blue-400 underline underline-offset-4 hover:text-blue-300">
                                 Mira el coaching para equipos

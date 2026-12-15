@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 export const HeroSection = () => {
@@ -31,9 +32,10 @@ export const HeroSection = () => {
           <Link
             href={LLAMADA_GRATIS_URL}
             target="_blank"
-            className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+            rel="noopener noreferrer"
+            className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
           >
-            Llamada gratis de 20 min
+            Llamada gratis con mi equipo (20 min)
           </Link>
           <Link
             href="#testimonios"
@@ -42,6 +44,7 @@ export const HeroSection = () => {
             Ver +180 testimonios <ChevronRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
+        <AvisoEquipoLlamada align="center" className="mt-6" />
       </div>
     </section>
   );

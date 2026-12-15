@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import { AvisoEquipoLlamada } from "@/components/ui/AvisoEquipoLlamada";
 
 
 
@@ -27,9 +28,10 @@ export default function HeroSection() {
           <Link
             href="https://calendly.com/hugoherrerateam-imtt/30min"
             target="_blank"
-            className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+            rel="noopener noreferrer"
+            className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-lg lg:text-xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
           >
-            Agendar Sesión Estratégica
+            Agendar evaluación con mi equipo
           </Link>
           <Link
             href="#proceso"
@@ -38,6 +40,11 @@ export default function HeroSection() {
             Descubrir el Proceso <ChevronRight className="h-4 w-4 transform group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
+        <AvisoEquipoLlamada
+          align="center"
+          className="mt-6"
+          detalle="analiza tus procesos, te asesora sobre la solución digital a medida que necesitas y te presenta una propuesta."
+        />
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
+import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 const CtaSection = () => {
     return (
@@ -31,14 +33,15 @@ const CtaSection = () => {
                 {/* 3. Botón de CTA mejorado con un icono de lucide-react */}
                 <div className="mt-10">
                     <Link
-                        href="https://calendly.com/hugoherrera-coach/agendar-videollamada"
+                        href={LLAMADA_GRATIS_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-3 rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-6 py-4 text-lg font-semibold text-white transition-colors duration-300 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc] sm:px-8 sm:text-xl"
                     >
-                        Definir mi Plan de Acción
+                        Agendar llamada con mi equipo
                         <ArrowRight className="h-5 w-5" />
                     </Link>
+                    <AvisoEquipoLlamada align="center" className="mt-5" />
                 </div>
             </div>
         </section>

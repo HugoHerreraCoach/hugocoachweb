@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { TRAYECTORIA } from '@/lib/evento';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
@@ -36,9 +37,10 @@ const HeroSection: React.FC = () => {
                 </p>
 
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                    <CtaButton href={LLAMADA_GRATIS_URL}>Llamada gratis de 20 min</CtaButton>
+                    <CtaButton href={LLAMADA_GRATIS_URL}>Llamada gratis con mi equipo (20 min)</CtaButton>
                     <CtaButton href="/mi-historia" variant="secondary">Conoce mi historia</CtaButton>
                 </div>
+                <AvisoEquipoLlamada className="mt-4" />
 
                 <dl className="mt-14 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-slate-800 pt-8 sm:grid-cols-4">
                     {pruebas.map((prueba) => (

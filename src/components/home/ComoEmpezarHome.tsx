@@ -2,6 +2,7 @@
 // Quita la incertidumbre de contratar: tres pasos y un solo botón. Desde md, con una foto real de Hugo.
 
 import Image from 'next/image';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { IconoPng } from '@/components/ui/IconoPng';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
@@ -14,8 +15,8 @@ interface Paso {
 
 const pasos: Paso[] = [
     {
-        titulo: 'Llamada gratis de 20 minutos',
-        texto: 'Un asesor de mi equipo te escucha, te dice qué servicio te conviene y cuánto cuesta.',
+        titulo: 'Llamada gratis de 20 min con mi equipo',
+        texto: 'Te atiende un asesor de mi equipo (no directamente con Hugo): te escucha, te asesora y te dice qué servicio te conviene y cuánto cuesta.',
         icono: '/images/home/iconos/paso-llamada.png',
     },
     {
@@ -66,8 +67,9 @@ export default function ComoEmpezarHome() {
 
                         <div className="mt-10">
                             <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
-                                Agendar mi llamada gratis
+                                Agendar llamada con mi equipo
                             </CtaButton>
+                            <AvisoEquipoLlamada className="mt-4" />
                         </div>
                     </div>
                 </div>

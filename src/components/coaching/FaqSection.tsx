@@ -13,6 +13,10 @@ type FaqItem = {
 // Datos de las preguntas y respuestas.
 const faqData: FaqItem[] = [
     {
+        question: "¿La llamada gratuita inicial para aplicar es con Hugo?",
+        answer: "No. La llamada gratuita inicial de evaluación es con un asesor de mi equipo (no directamente con Hugo). El asesor revisa tu caso, resuelve tus dudas, te orienta sobre si este programa es el indicado para ti y coordina tu ingreso. Una vez inscrito en el Coaching 1:1, las sesiones del programa sí son directamente con Hugo.",
+    },
+    {
         question: "¿Esto es para principiantes o para vendedores con experiencia?",
         answer: "Es para vendedores con experiencia que quieren mejorar sus resultados. No vemos lo básico: optimizamos tu proceso actual.",
     },

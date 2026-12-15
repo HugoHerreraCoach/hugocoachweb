@@ -1,11 +1,10 @@
 'use client';
 
-import { CUPO_INMERSION } from '@/lib/servicios';
+import { CUPO_INMERSION, LLAMADA_GRATIS_URL } from '@/lib/servicios';
 import Link from 'next/link';
 import Image from 'next/image';
 import { AnimatedOpacity } from '@/components/ui/AnimatedOpacity';
-
-const CALENDLY_URL = 'https://calendly.com/hugoherrera-coach/agendar-videollamada';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 
 export function HeroSection() {
   return (
@@ -49,16 +48,21 @@ export function HeroSection() {
         <AnimatedOpacity duration="duration-[2000ms]">
           <div className="mt-8 lg:mt-10">
             <Link
-              href={CALENDLY_URL}
+              href={LLAMADA_GRATIS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-6 lg:px-8 py-3.5 lg:py-4 text-base lg:text-xl font-bold leading-[1.2] text-white shadow-lg shadow-[#0a4afc]/25 transition-all duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc] hover:shadow-[#0a4afc]/40 hover:scale-105"
             >
-              Agendar Auditoría de Viabilidad Gratuita
+              Agendar Evaluación Gratuita con mi Equipo
               <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </Link>
+            <AvisoEquipoLlamada
+              align="center"
+              className="mt-5"
+              detalle="evalúa tu equipo comercial, te asesora sobre si calificas al programa y revisa fechas e inversión. Con Hugo trabajas directamente durante la inmersión."
+            />
           </div>
 
           {/* Quick credential badges */}

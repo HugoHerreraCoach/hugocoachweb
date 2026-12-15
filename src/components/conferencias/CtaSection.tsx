@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { CircleCheck } from 'lucide-react';
+import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
 
 export const CtaSection = () => {
@@ -23,10 +24,10 @@ export const CtaSection = () => {
             {/* Contenido */}
             <div className="relative z-10 mx-auto max-w-7xl px-6 text-center">
                 <h2 className="text-4xl font-bold tracking-tight lg:text-5xl text-balance">
-                    Empieza con una llamada gratis de 20 minutos.
+                    Empieza con una llamada gratis de 20 minutos con mi equipo.
                 </h2>
                 <p className="mt-6 text-xl lg:text-2xl leading-[1.4] text-slate-200 text-balance">
-                    Un asesor de mi equipo habla contigo sobre tu equipo y lo que necesita. Te vas con:
+                    <strong className="font-bold text-amber-300">Un asesor de mi equipo</strong> habla contigo sobre tu empresa, te orienta y te recomienda el formato ideal. Te vas con:
                 </p>
 
                 {/* Entregables de la llamada */}
@@ -55,13 +56,12 @@ export const CtaSection = () => {
                     <Link
                         href={LLAMADA_GRATIS_URL}
                         target="_blank"
-                        className="rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-4 py-3 text-xl lg:text-2xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
+                        rel="noopener noreferrer"
+                        className="inline-block rounded-md bg-gradient-to-b from-[#0a4afc] to-[#153eb5] px-5 py-3 text-xl lg:text-2xl font-semibold leading-[1.2] text-white shadow-sm transition-colors duration-500 ease-in-out hover:from-[#153eb5] hover:to-[#0a4afc]"
                     >
-                        Agendar llamada gratis
+                        Agendar llamada con mi equipo
                     </Link>
-                    <p className="mt-4 text-lg lg:text-xl lg:mt-6 text-slate-400">
-                        Gratis y sin compromiso.
-                    </p>
+                    <AvisoEquipoLlamada align="center" className="mt-5" />
                 </div>
             </div>
         </section>

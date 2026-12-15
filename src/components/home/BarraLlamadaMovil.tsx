@@ -54,9 +54,12 @@ export default function BarraLlamadaMovil() {
                     target="_blank"
                     rel="noopener noreferrer"
                     tabIndex={visible ? 0 : -1}
-                    className="flex min-h-[48px] flex-1 items-center justify-center rounded-lg bg-[#0a4afc] px-4 text-base font-semibold text-white active:scale-[0.98]"
+                    className="flex min-h-[52px] flex-1 flex-col items-center justify-center rounded-lg bg-[#0a4afc] px-4 py-1.5 text-white active:scale-[0.98]"
                 >
-                    Llamada gratis de 20 min
+                    <span className="text-[15px] font-semibold leading-tight">Llamada gratis (20 min)</span>
+                    <span className="text-[11px] font-semibold leading-tight text-amber-200">
+                        Con un asesor de mi equipo
+                    </span>
                 </Link>
                 <Link
                     href={WHATSAPP_URL}

@@ -263,26 +263,31 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
         </ul>
       </nav>
 
-      <div className="flex flex-shrink-0 items-center gap-3 border-t border-slate-800 bg-black px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
-        <Link
-          href={LLAMADA_GRATIS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onCerrar}
-          className="flex min-h-[56px] flex-1 items-center justify-center rounded-xl bg-[#0a4afc] px-4 text-lg font-semibold text-white transition-colors active:scale-[0.98] active:bg-[#0b3ccf]"
-        >
-          Llamada gratis de 20 min
-        </Link>
-        <Link
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={onCerrar}
-          aria-label="Escríbeme por WhatsApp"
-          className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-slate-600 text-white transition-colors active:bg-white/10"
-        >
-          <MessageCircle size={24} aria-hidden="true" />
-        </Link>
+      <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-slate-800 bg-black px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <p className="rounded-lg border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-center text-xs font-medium text-amber-100">
+          <strong className="font-bold text-amber-300">Atendida por un asesor de mi equipo</strong> (no directamente con Hugo)
+        </p>
+        <div className="flex items-center gap-3">
+          <Link
+            href={LLAMADA_GRATIS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onCerrar}
+            className="flex min-h-[56px] flex-1 items-center justify-center rounded-xl bg-[#0a4afc] px-4 text-center text-base font-semibold text-white transition-colors active:scale-[0.98] active:bg-[#0b3ccf]"
+          >
+            Llamada gratis con mi equipo
+          </Link>
+          <Link
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onCerrar}
+            aria-label="Escríbeme por WhatsApp"
+            className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-slate-600 text-white transition-colors active:bg-white/10"
+          >
+            <MessageCircle size={24} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </div>
   );

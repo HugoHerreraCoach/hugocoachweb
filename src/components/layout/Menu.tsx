@@ -244,9 +244,10 @@ export default function Menu() {
             href={LLAMADA_GRATIS_URL}
             target="_blank"
             rel="noopener noreferrer"
+            title="Videollamada gratuita de 20 min con un asesor del equipo de Hugo"
             className="whitespace-nowrap rounded-lg bg-[#0a4afc] px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#0b3ccf] active:scale-[0.98] xl:px-5"
           >
-            Llamada gratis<span className="hidden xl:inline"> de 20 min</span>
+            Llamada con mi equipo
           </Link>
         </div>
 
