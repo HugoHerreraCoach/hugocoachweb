@@ -25,7 +25,7 @@ export default function CtaSection() {
         </h2>
         <p className="mt-6 text-xl lg:text-2xl leading-[1.4] text-slate-200 text-balance">
           Agenda una videollamada gratuita de evaluación con{' '}
-          <strong className="font-bold text-amber-300">un asesor de mi equipo</strong> donde revisaremos:
+          <strong className="font-semibold text-white">un asesor de mi equipo</strong> donde revisaremos:
         </p>
         
         <ul className="mt-8 inline-block max-w-2xl space-y-4 text-left mx-auto">

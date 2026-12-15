@@ -32,12 +32,12 @@ export default function CtaSection(): React.ReactElement {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-col items-stretch gap-3 lg:mt-0 lg:w-[360px] lg:flex-shrink-0 lg:items-end">
+            <div className="mt-6 flex flex-col items-stretch gap-3 lg:mt-0 lg:w-[360px] lg:flex-shrink-0 lg:items-start">
               <a
                 href={EMPRESAS_CTA_INFO.ctaPrimarioHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="info-tap-target info-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0a4afc] pl-6 pr-5 py-3 text-sm font-bold text-white hover:bg-[#0b3ccf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] sm:text-base lg:w-full"
+                className="info-tap-target info-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0a4afc] pl-6 pr-5 py-3 text-center text-sm font-bold text-white hover:bg-[#0b3ccf] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] sm:text-base lg:w-full"
               >
                 <span>{EMPRESAS_CTA_INFO.ctaPrimarioTexto}</span>
                 <ArrowUpRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
@@ -51,7 +51,7 @@ export default function CtaSection(): React.ReactElement {
                 href={EMPRESAS_CTA_INFO.ctaSecundarioHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="info-tap-target inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-[#6ba1ff] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] lg:justify-end"
+                className="info-tap-target inline-flex min-h-11 items-center justify-center gap-1 text-sm font-semibold text-[#6ba1ff] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6ba1ff] sm:justify-start"
               >
                 <span>{EMPRESAS_CTA_INFO.ctaSecundarioTexto}</span>
                 <ArrowUpRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />

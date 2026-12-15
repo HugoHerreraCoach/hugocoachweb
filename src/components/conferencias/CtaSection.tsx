@@ -27,7 +27,7 @@ export const CtaSection = () => {
                     Empieza con una llamada gratis de 20 minutos con mi equipo.
                 </h2>
                 <p className="mt-6 text-xl lg:text-2xl leading-[1.4] text-slate-200 text-balance">
-                    <strong className="font-bold text-amber-300">Un asesor de mi equipo</strong> habla contigo sobre tu empresa, te orienta y te recomienda el formato ideal. Te vas con:
+                    <strong className="font-semibold text-white">Un asesor de mi equipo</strong> habla contigo sobre tu empresa, te orienta y te recomienda el formato ideal. Te vas con:
                 </p>
 
                 {/* Entregables de la llamada */}

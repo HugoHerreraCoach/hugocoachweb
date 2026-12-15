@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, Users, X } from 'lucide-react';
 import { LLAMADA_GRATIS_URL, WHATSAPP_URL } from '@/lib/servicios';
 import { navPrincipal, type ColumnaMenu, type EnlaceNav, type ItemNav } from '@/lib/navegacion';
 
@@ -264,8 +264,11 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
       </nav>
 
       <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-slate-800 bg-black px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-        <p className="rounded-lg border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-center text-xs font-medium text-amber-100">
-          <strong className="font-bold text-amber-300">Te atiende un asesor de mi equipo</strong> · Videollamada gratuita de 20 min
+        <p className="flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-center text-xs leading-snug text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+          <Users size={14} className="flex-shrink-0 text-[#4d8bff]" aria-hidden="true" />
+          <span className="min-w-0">
+            <strong className="font-semibold text-white">Asesor de mi equipo</strong> · Gratis (20&nbsp;min)
+          </span>
         </p>
         <div className="flex items-center gap-3">
           <Link
@@ -273,7 +276,7 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
             target="_blank"
             rel="noopener noreferrer"
             onClick={onCerrar}
-            className="flex min-h-[56px] flex-1 items-center justify-center rounded-xl bg-[#0a4afc] px-4 text-center text-base font-semibold text-white transition-colors active:scale-[0.98] active:bg-[#0b3ccf]"
+            className="flex min-h-[56px] flex-1 items-center justify-center rounded-xl bg-[#0a4afc] px-3 py-2 text-center text-[0.9375rem] font-semibold leading-tight text-white transition-colors active:scale-[0.98] active:bg-[#0b3ccf]"
           >
             Llamada gratis con mi equipo
           </Link>

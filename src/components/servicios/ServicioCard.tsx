@@ -3,7 +3,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ShieldCheck, Video } from 'lucide-react';
 import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
 import { CtaButton } from '@/components/ui/CtaButton';
 import { IconoPng } from '@/components/ui/IconoPng';
@@ -165,10 +165,20 @@ export function ServicioCard({
                 <>
                     {encabezado}
                     <div className="mt-6 flex flex-grow flex-col">{detalle}</div>
-                    <CtaButton href={ctaHref} className="mt-6 w-full">
+                    <CtaButton href={ctaHref} className="mt-6 w-full md:px-3.5 md:text-[0.9375rem] lg:px-6 lg:text-lg">
                         {cta}
                     </CtaButton>
-                    {esLlamadaGratis && <AvisoEquipoLlamada compact className="mt-3" />}
+                    {esLlamadaGratis ? (
+                        <AvisoEquipoLlamada compact className="mt-3" />
+                    ) : (
+                        <p className="mt-3 flex items-start gap-2 text-xs sm:text-sm leading-snug text-slate-300">
+                            <Video className="mt-0.5 h-4 w-4 flex-shrink-0 text-[#4d8bff]" aria-hidden="true" />
+                            <span className="min-w-0 text-pretty">
+                                <strong className="font-semibold text-white">Directamente conmigo:</strong>{' '}
+                                sesión pagada en vivo por videollamada.
+                            </span>
+                        </p>
+                    )}
                 </>
             )}
         </article>

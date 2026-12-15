@@ -69,7 +69,7 @@ export default function ComoEmpezarHome() {
                             <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
                                 Agendar llamada con mi equipo
                             </CtaButton>
-                            <AvisoEquipoLlamada className="mt-4" />
+                            <AvisoEquipoLlamada compact className="mt-3" />
                         </div>
                     </div>
                 </div>
