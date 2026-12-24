@@ -57,6 +57,12 @@ const tangerine = Tangerine({
   preload: false,
 });
 
+/**
+ * Medición de visitas y clics, apagada por decisión de Hugo (24-dic-2026): Vercel la cobra por uso.
+ * Para encenderla: activar Web Analytics en Vercel, poner `true` aquí y publicar.
+ */
+const MEDICION_ACTIVA: boolean = false;
+
 /** Los subdominios son embudos aparte: conservan sus metadatos de siempre. */
 export async function generateMetadata(): Promise<Metadata> {
   const headersList = await headers();
@@ -85,7 +91,7 @@ export default async function RootLayout({
         {!isSubdomain && <Menu />}
         <main>{children}</main>
         {!isSubdomain && <Footer />}
-        {!isSubdomain && <Medicion />}
+        {MEDICION_ACTIVA && !isSubdomain && <Medicion />}
       </body>
     </html>
   );

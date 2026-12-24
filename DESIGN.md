@@ -73,5 +73,5 @@ Revisa 320, 390, 768, 1280 y 1920 px, sin desplazamiento horizontal. Prueba con 
 2. **Vista previa:** agrega su titular en `scripts/vistas-previas.mjs` y ejecuta `node scripts/vistas-previas.mjs nombre`. Los artículos usan su propia foto.
 3. **Mapa del sitio:** agrega la ruta en `src/app/sitemap.ts`. Los artículos y las guías entran solos.
 4. **Ficha para Google:** si es un servicio, usa `fichaServicio` y `migas` (`src/lib/datos-estructurados.ts`). Solo con datos que se ven en la página.
-5. **Medición:** no hay que hacer nada. `Medicion.tsx` ya cuenta los botones de agendar y WhatsApp. Nunca envíes nombres, correos ni teléfonos.
+5. **Medición:** está apagada (`MEDICION_ACTIVA` en `src/app/layout.tsx`). Al encenderla, `Medicion.tsx` cuenta sola los botones de agendar y WhatsApp. Nunca envíes nombres, correos ni teléfonos.
 6. **Letras y foto principal:** solo Montserrat normal se descarga por adelantado. La foto de la primera pantalla lleva `priority` y `fetchPriority="high"`.
