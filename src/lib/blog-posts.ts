@@ -9,7 +9,7 @@ export const posts: Post[] = [
     description: 'El 90% de los vendedores se auto-sabotean sin saberlo. Te entrego el sistema para erradicar el "virus" que frena tus resultados y construir una mentalidad de élite.',
     image: '/images/blog/virusMentalHeader.jpg',
     category: 'Mentalidad',
-    readingTime: 7,
+    readingTime: 3,
     publishedAt: '2025-07-28',
     featured: true,
     highlights: [
@@ -20,7 +20,7 @@ export const posts: Post[] = [
     ],
     leadMagnet: {
       title: '50 preguntas para calificar clientes',
-      cta: 'Descargar Guís',
+      cta: 'Descargar la guía',
       link: '/recursos/preguntas'
     },
     secondaryCta: {
@@ -34,7 +34,7 @@ export const posts: Post[] = [
     description: 'Tu perfil de LinkedIn es un CV o una máquina de generar reuniones. La mayoría lo usa como lo primero. Aquí te enseño el sistema paso a paso para convertirlo en lo segundo.',
     image: '/images/blog/quemarLeadsHeader.jpg',
     category: 'Prospección',
-    readingTime: 9,
+    readingTime: 3,
     publishedAt: '2025-08-04',
     highlights: [
         'Transforma tu perfil de CV a una página de ventas 24/7.',
@@ -49,7 +49,7 @@ export const posts: Post[] = [
     },
     secondaryCta: {
       text: 'Implementa un sistema de prospección completo en tu empresa',
-      link: '/servicios/asesoria-comercial'
+      link: '/servicios/aceleracion-comercial'
     }
   },
   {
@@ -58,7 +58,7 @@ export const posts: Post[] = [
     description: 'Escuchar "es muy caro" no es el fin, es el inicio de la venta real. Te entrego mi guion probado de 3 pasos para desarmar esta objeción y re-enfocar la conversación en el valor.',
     image: '/images/blog/muyCaroHeader.jpg',
     category: 'Cierre de Ventas',
-    readingTime: 6,
+    readingTime: 3,
     publishedAt: '2025-08-11',
     highlights: [
         'Descubre la verdadera razón detrás del "es muy caro".',
@@ -73,7 +73,7 @@ export const posts: Post[] = [
     },
     secondaryCta: {
       text: 'Entrena a tu equipo para que domine cualquier objeción',
-      link: '/servicios/entrenamiento-equipos'
+      link: '/servicios/aceleracion-comercial'
     }
   },
   {
@@ -82,22 +82,22 @@ export const posts: Post[] = [
     description: 'Duplicar la facturación en 60 días no es magia, es método. Desgloso el caso real para que copies la estrategia: diagnóstico, sistema y ejecución.',
     image: '/images/blog/anatomiaDeVentaHeader.jpg',
     category: 'Caso de Éxito',
-    readingTime: 8,
+    readingTime: 4,
     publishedAt: '2025-08-18',
     highlights: [
         'Diagnóstico: El error del "Vendedor-Catálogo" que estancaba al equipo.',
-        'El sistema de 3 filtros para dejar de perseguir malos prospectos.',
+        'El sistema de 4 filtros para dejar de perseguir malos prospectos.',
         'Enfoca el 80% de tu energía en el 20% de clientes que sí van a cerrar.',
         'Resultado: Facturación x2 en 60 días. Cero aumento en marketing.'
     ],
     leadMagnet: {
-      title: '¿Quieres un Diagnóstico para tu Negocio?',
+      title: 'Radiografía de tu Sistema Comercial',
       cta: 'Obtener Diagnóstico Gratis',
       link: '/recursos/radiografia'
     },
     secondaryCta: {
       text: 'Descubre si una asesoría estratégica es para ti',
-      link: '/servicios/asesoria-comercial'
+      link: '/servicios/aceleracion-comercial'
     }
   },
   {
@@ -106,7 +106,7 @@ export const posts: Post[] = [
     description: 'Si vives "apagando fuegos", no tienes un negocio, tienes un autoempleo. Te enseño a construir un sistema de ventas que funcione sin ti, para que pases de ser vendedor a ser dueño.',
     image: '/images/blog/negocioLibreHeader.jpg',
     category: 'Estrategia',
-    readingTime: 7,
+    readingTime: 3,
     publishedAt: '2025-08-25',
     highlights: [
         'Pasa de ser el "Hombre-Orquesta" a un verdadero dueño de negocio.',

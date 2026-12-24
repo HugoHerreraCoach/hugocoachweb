@@ -8,21 +8,9 @@ interface CustomImageProps {
     caption?: string;
 }
 
-export const CustomImage = ({ src, alt, caption }: CustomImageProps) => {
-    return (
-        <figure className="my-10">
-            <Image
-                src={src}
-                alt={alt}
-                width={1408}
-                height={768}
-                className="rounded-lg border border-gray-700"
-            />
-            {caption && (
-                <figcaption className="mt-2 text-center text-base text-gray-400">
-                    {caption}
-                </figcaption>
-            )}
-        </figure>
-    );
-};
+export const CustomImage = ({ src, alt, caption }: CustomImageProps) => (
+    <figure className="-mx-5 my-10 sm:mx-0 lg:my-14">
+        <Image src={src} alt={alt} width={1408} height={768} sizes="(min-width: 1024px) 720px, 100vw" className="h-auto w-full sm:rounded-3xl" />
+        {caption && <figcaption className="mt-3 px-5 text-base leading-snug text-suave sm:px-0">{caption}</figcaption>}
+    </figure>
+);

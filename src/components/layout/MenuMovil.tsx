@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, Users, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, X } from 'lucide-react';
 import { LLAMADA_GRATIS_URL, WHATSAPP_URL } from '@/lib/servicios';
 import { navPrincipal, type ColumnaMenu, type EnlaceNav, type ItemNav } from '@/lib/navegacion';
 
@@ -33,19 +33,19 @@ function FilaMovil({ enlace, onNavegar }: { enlace: EnlaceNav; onNavegar: () => 
       rel={enlace.externo ? 'noopener noreferrer' : undefined}
       onClick={onNavegar}
       className={`relative block min-h-[56px] rounded-xl px-3 py-2.5 transition-colors active:bg-white/10 ${
-        enlace.destacado ? 'bg-[#0a4afc]/15 ring-1 ring-inset ring-[#0a4afc]/50' : ''
+        enlace.destacado ? 'bg-marca/15 ring-1 ring-inset ring-marca/50' : ''
       }`}
     >
       {enlace.insignia && (
-        <span className="absolute -top-2.5 right-3 rounded-full bg-[#0a4afc] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+        <span className="absolute -top-2.5 right-3 rounded-full bg-marca px-2.5 py-0.5 text-[11px] font-semibold text-white">
           {enlace.insignia}
         </span>
       )}
       <span className="flex items-center gap-1.5 text-[17px] font-semibold leading-tight text-white">
         {enlace.etiqueta}
-        {enlace.externo && <ArrowUpRight size={15} className="text-slate-500" aria-hidden="true" />}
+        {enlace.externo && <ArrowUpRight size={15} className="text-suave" aria-hidden="true" />}
       </span>
-      {enlace.descripcion && <span className="mt-0.5 block text-sm leading-snug text-slate-400">{enlace.descripcion}</span>}
+      {enlace.descripcion && <span className="mt-0.5 block text-sm leading-snug text-suave">{enlace.descripcion}</span>}
     </Link>
   );
 }
@@ -65,7 +65,7 @@ interface AcordeonProps {
 
 function Acordeon({ id, titulo, columna, abierto, activo, tarjeta, onAlternar, onNavegar }: AcordeonProps) {
   return (
-    <div className={tarjeta ? 'rounded-2xl border border-slate-800 bg-slate-900/50' : ''}>
+    <div className={tarjeta ? 'rounded-2xl border border-linea bg-panel' : ''}>
       <button
         type="button"
         aria-expanded={abierto}
@@ -81,8 +81,8 @@ function Acordeon({ id, titulo, columna, abierto, activo, tarjeta, onAlternar, o
         </span>
         <ChevronDown
           size={22}
-          className={`flex-shrink-0 text-slate-400 transition-transform duration-200 motion-reduce:transition-none ${
-            abierto ? 'rotate-180 text-[#4d8bff]' : ''
+          className={`flex-shrink-0 text-suave transition-transform duration-200 motion-reduce:transition-none ${
+            abierto ? 'rotate-180 text-acento' : ''
           }`}
           aria-hidden="true"
         />
@@ -107,7 +107,7 @@ function Acordeon({ id, titulo, columna, abierto, activo, tarjeta, onAlternar, o
             <Link
               href={columna.pie.href}
               onClick={onNavegar}
-              className={`mt-1 flex min-h-[48px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] ${
+              className={`mt-1 flex min-h-[48px] items-center gap-1.5 text-base font-semibold text-acento ${
                 tarjeta ? 'px-5 pb-1' : 'px-3'
               }`}
             >
@@ -185,8 +185,8 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
         abierto ? 'translate-x-0' : 'translate-x-full'
       }`}
     >
-      <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-slate-800 px-4">
-        <Link href="/" className="text-xl font-bold uppercase tracking-wider" onClick={onCerrar}>
+      <div className="flex h-16 flex-shrink-0 items-center justify-between border-b border-white/10 px-5">
+        <Link href="/" className="text-xl font-extrabold uppercase tracking-tight" onClick={onCerrar}>
           HUGO HERRERA
         </Link>
         <button ref={cerrarRef} type="button" onClick={onCerrar} aria-label="Cerrar menú" className="-mr-2 flex h-11 w-11 items-center justify-center">
@@ -194,10 +194,10 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
         </button>
       </div>
 
-      <nav className="flex-grow overflow-y-auto overscroll-contain px-4 pb-6 pt-5" aria-label="Principal móvil">
+      <nav className="flex-grow overflow-y-auto overscroll-contain px-5 pb-6 pt-5" aria-label="Principal móvil">
         {conGrupos.map((item) => (
           <section key={item.etiqueta} aria-label={item.etiqueta}>
-            <p className="px-1 text-xs font-semibold uppercase tracking-widest text-slate-500">{item.etiqueta}</p>
+            <p className="px-1 text-sm font-semibold text-suave">{item.etiqueta}</p>
             <div className="mt-3 space-y-3">
               {item.columnas?.map((columna, indice) => {
                 const titulo = columna.titulo ?? item.etiqueta;
@@ -219,7 +219,7 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
           </section>
         ))}
 
-        <ul className="mt-6 divide-y divide-slate-800 border-y border-slate-800">
+        <ul className="mt-6 divide-y divide-linea border-y border-linea">
           {sencillos.map((item) => {
             const activo = estaActivo(item);
             if (item.tipo === 'enlace' && item.href) {
@@ -231,13 +231,13 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
                     rel={item.externo ? 'noopener noreferrer' : undefined}
                     onClick={onCerrar}
                     aria-current={activo ? 'page' : undefined}
-                    className={`flex min-h-[56px] items-center justify-between text-lg font-semibold ${activo ? 'text-[#4d8bff]' : 'text-white'}`}
+                    className={`flex min-h-[56px] items-center justify-between text-lg font-semibold ${activo ? 'text-acento' : 'text-white'}`}
                   >
                     {item.etiqueta}
                     {item.externo ? (
-                      <ArrowUpRight size={20} className="text-slate-500" aria-hidden="true" />
+                      <ArrowUpRight size={20} className="text-suave" aria-hidden="true" />
                     ) : (
-                      <ArrowRight size={20} className="text-slate-500" aria-hidden="true" />
+                      <ArrowRight size={20} className="text-suave" aria-hidden="true" />
                     )}
                   </Link>
                 </li>
@@ -263,22 +263,17 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
         </ul>
       </nav>
 
-      <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-slate-800 bg-black px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
-        <p className="flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-center text-xs leading-snug text-slate-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-          <Users size={14} className="flex-shrink-0 text-[#4d8bff]" aria-hidden="true" />
-          <span className="min-w-0">
-            <strong className="font-semibold text-white">Asesor de mi equipo</strong> · Gratis (20&nbsp;min)
-          </span>
-        </p>
+      <div className="flex flex-shrink-0 flex-col gap-2.5 border-t border-linea bg-black px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+        <p className="text-center text-sm text-suave">20 minutos con un asesor de mi equipo.</p>
         <div className="flex items-center gap-3">
           <Link
             href={LLAMADA_GRATIS_URL}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onCerrar}
-            className="flex min-h-[56px] flex-1 items-center justify-center rounded-xl bg-[#0a4afc] px-3 py-2 text-center text-[0.9375rem] font-semibold leading-tight text-white transition-colors active:scale-[0.98] active:bg-[#0b3ccf]"
+            className="flex min-h-[56px] flex-1 items-center justify-center rounded-full bg-marca px-3 py-2 text-center text-[1.0625rem] font-bold leading-tight text-white transition-colors active:scale-[0.98] active:bg-marca-oscura"
           >
-            Llamada gratis con mi equipo
+            Agendar llamada gratis
           </Link>
           <Link
             href={WHATSAPP_URL}
@@ -286,7 +281,7 @@ export default function MenuMovil({ abierto, onCerrar, disparadorRef }: MenuMovi
             rel="noopener noreferrer"
             onClick={onCerrar}
             aria-label="Escríbeme por WhatsApp"
-            className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-slate-600 text-white transition-colors active:bg-white/10"
+            className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full border-2 border-linea text-white transition-colors active:bg-white/10"
           >
             <MessageCircle size={24} aria-hidden="true" />
           </Link>

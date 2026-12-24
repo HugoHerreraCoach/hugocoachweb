@@ -2,6 +2,7 @@
 // Dudas de quien compara servicios. Todo sale del catálogo y de las constantes de precios.
 
 import { FaqLista, type PreguntaFaq } from '@/components/ui/FaqLista';
+import { Encabezado, Seccion } from '@/components/ui/Seccion';
 import {
     EQUIPO,
     FULL_DAY_MAX_PERSONAS,
@@ -16,12 +17,11 @@ const programa = serviciosEmpresas.find((s) => s.id === 'aceleracion-comercial')
 const preguntas: PreguntaFaq[] = [
     {
         pregunta: '¿La llamada gratis de 20 minutos es con Hugo?',
-        respuesta: `No, te atiende un asesor de mi equipo: analiza tu situación, te orienta y te recomienda el programa ideal con sus precios. Si prefieres empezar directamente conmigo desde la primera reunión, el servicio de entrada es la Sesión Estratégica de 2 horas (${formatUsd(PRECIOS.sesionEstrategica)}).`,
-        abiertaPorDefecto: true,
+        respuesta: `No. Te atiende un asesor de mi equipo: escucha tu caso y te dice qué servicio te conviene y cuánto cuesta. Si prefieres empezar directamente conmigo desde la primera reunión, el servicio de entrada es la Sesión Estratégica de 2 horas (${formatUsd(PRECIOS.sesionEstrategica)}).`,
     },
     {
         pregunta: '¿Cuál me conviene si no sé por dónde empezar?',
-        respuesta: `Agenda la llamada gratis de 20 minutos con un asesor de mi equipo: te escucha, te orienta y te recomienda un servicio. Si prefieres armar un plan directamente conmigo antes de decidir, la Sesión Estratégica (${formatUsd(PRECIOS.sesionEstrategica)}, 2 horas por videollamada) es el primer paso.`,
+        respuesta: `Agenda la llamada gratis de 20 minutos con un asesor de mi equipo: te escucha y te recomienda un servicio. Si prefieres armar un plan directamente conmigo antes de decidir, la Sesión Estratégica (${formatUsd(PRECIOS.sesionEstrategica)}, 2 horas por videollamada) es el primer paso.`,
     },
     {
         pregunta: '¿Para qué sirve la Sesión Estratégica?',
@@ -47,14 +47,11 @@ const preguntas: PreguntaFaq[] = [
 
 export function FaqServicios() {
     return (
-        <section className="w-full bg-black py-14 lg:py-24">
-            <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#4d8bff] sm:text-sm">Preguntas frecuentes</p>
-                <h2 className="mt-3 max-w-3xl text-[1.75rem] font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl text-balance">
-                    Antes de elegir, esto es lo que suelen preguntar.
-                </h2>
-                <FaqLista preguntas={preguntas} className="mt-8 max-w-4xl lg:mt-12" />
+        <Seccion>
+            <div className="lg:grid lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                <Encabezado titulo="Antes de elegir." />
+                <FaqLista preguntas={preguntas} className="mt-9 lg:mt-0" />
             </div>
-        </section>
+        </Seccion>
     );
 }

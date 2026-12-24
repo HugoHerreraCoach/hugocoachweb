@@ -1,100 +1,76 @@
 // src/components/home/HeroHome.tsx
-// Finalidad: en 5 segundos, desde el celular, que se entienda qué hago, se vea una prueba y se agende la llamada.
+// Finalidad: que en 5 segundos, desde el celular, un gerente entienda qué gana, vea una prueba y pueda agendar.
+// La línea azul es la idea de toda la web: ventas a saltos que, con un método, se sostienen.
 
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { AvisoEquipoLlamada } from '@/components/ui/AvisoEquipoLlamada';
-import { CtaButton } from '@/components/ui/CtaButton';
-import { TRAYECTORIA } from '@/lib/evento';
-import { LLAMADA_GRATIS_URL } from '@/lib/servicios';
+import { CtaLlamada } from '@/components/ui/CtaLlamada';
+import { EnlaceFlecha } from '@/components/ui/CtaButton';
 
-interface Prueba {
-    valor: string;
-    etiqueta: string;
+const pruebas = [
+    { valor: '120+', etiqueta: 'equipos comerciales' },
+    { valor: '20,000', etiqueta: 'vendedores entrenados' },
+    { valor: '4.9', etiqueta: 'en Google, 180+ reseñas' },
+];
+
+/** En el celular la línea cruza la foto; en pantallas grandes pasa detrás de Hugo y sale por encima del hombro. */
+const TRAZOS = {
+    celular: 'M-6 232 L26 176 L50 262 L84 150 L108 248 L140 190 C172 128 204 150 238 122 C286 84 330 74 410 14',
+    escritorio: 'M-6 214 L18 246 L44 172 L68 262 L98 158 L124 236 C168 214 204 168 250 146 C318 122 356 96 410 6',
+};
+
+function LineaVentas({ trazo, className }: { trazo: keyof typeof TRAZOS; className: string }) {
+    return (
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" fill="none" aria-hidden="true" className={`traza ${className}`}>
+            <path d={TRAZOS[trazo]} stroke="#0a4afc" strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+    );
 }
-
-/** Tres pruebas dentro del panel del celular. */
-const pruebasMovil: Prueba[] = [
-    { valor: TRAYECTORIA.asistentes, etiqueta: 'asistentes a mis eventos' },
-    { valor: '120+', etiqueta: 'equipos comerciales' },
-    { valor: '4.9', etiqueta: 'en Google, con 180+ reseñas' },
-];
-
-/** Cuatro pruebas en fila para pantallas grandes. */
-const pruebasEscritorio: Prueba[] = [
-    { valor: TRAYECTORIA.asistentes, etiqueta: 'asistentes a mis eventos' },
-    { valor: '120+', etiqueta: 'equipos comerciales' },
-    { valor: '20,000', etiqueta: 'vendedores capacitados' },
-    { valor: '4.9', etiqueta: 'en Google, con 180+ reseñas' },
-];
 
 export default function HeroHome() {
     return (
-        <section id="inicio" className="bg-black">
-            <div className="mx-auto max-w-7xl px-5 pt-8 sm:px-6 lg:grid lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-8 lg:px-8 lg:pt-24">
-                <div className="lg:pb-20">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-[#4d8bff] sm:text-sm">
-                        Para empresas y equipos comerciales
+        <section id="inicio" data-tono="negro" className="relative isolate overflow-hidden bg-fondo text-texto">
+            <LineaVentas
+                trazo="escritorio"
+                className="absolute right-0 top-[6%] -z-10 hidden h-[78%] w-[48%] xl:w-[52%] [mask-image:linear-gradient(to_right,transparent_4%,black_20%)] lg:block"
+            />
+            <div className="contenido relative lg:grid lg:min-h-[min(50rem,calc(100dvh-72px))] lg:grid-cols-[1.25fr_0.75fr] lg:items-center lg:gap-10">
+                <div className="pt-8 lg:py-20">
+                    <h1 className="t-heroe sube">Haz que tu equipo venda todos los meses.</h1>
+                    <p className="t-guia sube mt-5 max-w-xl text-suave [animation-delay:90ms] lg:mt-8">
+                        Voy a tu empresa, practico con tus vendedores y dejo un método que sigue funcionando cuando me voy.
                     </p>
-                    <h1 className="mt-3 text-[2rem] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl text-balance">
-                        Tus ventas no necesitan más esfuerzo. Necesitan un sistema.
-                    </h1>
-                    <p className="mt-4 max-w-2xl text-lg leading-snug text-slate-300 lg:text-2xl">
-                        Conferencias, entrenamientos y coaching para que tu equipo cierre más ventas de forma constante. Voy a tu empresa, en cualquier ciudad del Perú.
-                    </p>
-
-                    <div className="mt-6 lg:mt-10">
-                        <CtaButton href={LLAMADA_GRATIS_URL} className="w-full sm:w-auto">
-                            Llamada gratis con mi equipo (20 min)
-                        </CtaButton>
-                        <AvisoEquipoLlamada
-                            compact
-                            className="mt-3 max-w-lg"
-                            detalle="evalúa tu caso y te orienta. Conmigo trabajas al iniciar."
-                        />
-                        <Link
-                            href="/servicios"
-                            className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-base font-semibold text-[#4d8bff] transition-colors hover:text-white"
-                        >
+                    <div className="sube mt-7 flex flex-col gap-2 [animation-delay:180ms] lg:mt-10 lg:flex-row lg:items-start lg:gap-8">
+                        <CtaLlamada />
+                        <EnlaceFlecha href="/servicios" className="self-center lg:mt-1.5 lg:self-auto">
                             Ver servicios y precios
-                            <ArrowRight size={16} aria-hidden="true" />
-                        </Link>
+                        </EnlaceFlecha>
                     </div>
-
-                    <dl className="mt-14 hidden grid-cols-4 gap-6 border-t border-slate-800 pt-8 lg:grid">
-                        {pruebasEscritorio.map((prueba) => (
-                            <div key={prueba.etiqueta}>
-                                <dt className="text-4xl font-extrabold tracking-tight text-white">{prueba.valor}</dt>
-                                <dd className="mt-1 text-sm leading-snug text-slate-400">{prueba.etiqueta}</dd>
-                            </div>
-                        ))}
-                    </dl>
                 </div>
 
-                {/* Móvil: panel azul a todo el ancho, pruebas a la izquierda y Hugo a la derecha.
-                    Escritorio: Hugo sobre un bloque azul. */}
-                <div className="relative -mx-5 mt-8 overflow-hidden bg-[#0a4afc] sm:mx-0 sm:rounded-3xl lg:mt-0 lg:overflow-visible lg:rounded-none lg:bg-transparent">
-                    <div className="absolute inset-x-6 bottom-0 top-24 hidden rounded-t-3xl bg-[#0a4afc] lg:block" aria-hidden="true" />
-                    <dl className="absolute inset-y-0 left-5 flex flex-col justify-center gap-4 text-white sm:left-8 lg:hidden">
-                        {pruebasMovil.map((prueba) => (
-                            <div key={prueba.etiqueta}>
-                                <dt className="text-3xl font-extrabold leading-none tracking-tight">{prueba.valor}</dt>
-                                <dd className="mt-1 max-w-[9.5rem] text-xs leading-tight text-white/85 sm:max-w-none sm:text-sm">{prueba.etiqueta}</dd>
-                            </div>
-                        ))}
-                    </dl>
+                <div className="relative -mx-5 mt-2 h-[23rem] md:-mx-10 lg:mx-0 lg:mt-0 lg:h-[44rem] lg:self-end">
+                    <LineaVentas trazo="celular" className="absolute inset-x-0 bottom-[6%] -z-10 h-[82%] w-full lg:hidden" />
                     <Image
                         src="/images/hugoHeader.png"
-                        alt="Hugo Herrera, entrenador de ventas"
+                        alt="Hugo Herrera, entrenador de equipos de ventas"
                         width={1000}
                         height={1500}
-                        className="relative ml-auto block h-auto w-[170px] sm:w-[240px] lg:mx-auto lg:w-full lg:max-w-[520px]"
                         priority
-                        sizes="(min-width: 1024px) 520px, (min-width: 640px) 240px, 170px"
-                        quality={75}
+                        sizes="(min-width: 1024px) 480px, 300px"
+                        className="absolute left-1/2 top-0 h-auto w-[19rem] max-w-none -translate-x-1/2 lg:top-auto lg:bottom-0 lg:w-[30rem]"
                     />
+                    <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black via-black/80 to-transparent" aria-hidden="true" />
                 </div>
+            </div>
+
+            <div className="relative -mt-20 lg:-mt-24 lg:border-t lg:border-linea lg:bg-black/70 lg:backdrop-blur-md">
+                <dl className="contenido grid grid-cols-3 gap-4 pb-10 lg:py-8">
+                    {pruebas.map((prueba) => (
+                        <div key={prueba.valor} className="flex flex-col-reverse justify-end lg:flex-row-reverse lg:items-center lg:justify-end lg:gap-4">
+                            <dt className="mt-1.5 text-[0.8125rem] leading-tight text-suave lg:mt-0 lg:max-w-36 lg:text-base">{prueba.etiqueta}</dt>
+                            <dd className="text-[min(1.625rem,6.6vw)] font-extrabold leading-none tracking-tighter lg:text-5xl">{prueba.valor}</dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     );

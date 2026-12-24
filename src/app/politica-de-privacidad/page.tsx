@@ -1,5 +1,6 @@
 // app/politica-de-privacidad/page.tsx
 import type { Metadata } from "next";
+import { PaginaLegal } from "@/components/legal/PaginaLegal";
 
 export const metadata: Metadata = {
     title: "Política de Privacidad | Hugo Herrera Coach",
@@ -27,13 +28,11 @@ export default function PrivacyPolicyPage() {
     };
 
     return (
-        <main className="mx-auto max-w-4xl px-6 py-12 prose prose-neutral">
+        <PaginaLegal titulo="Política de Privacidad" actualizado={LAST_UPDATED}>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <h1>Política de Privacidad</h1>
-            <p><strong>Última actualización:</strong> {LAST_UPDATED}</p>
             <p>
                 En <strong>Hugo Herrera Coach</strong> (“nosotros”, “nuestro”) nos tomamos
                 en serio la protección de tus datos personales. Esta Política explica
@@ -42,22 +41,22 @@ export default function PrivacyPolicyPage() {
                 tus derechos.
             </p>
 
-            <nav aria-label="Índice" className="not-prose my-6 p-4 rounded-xl border">
-                <p className="m-0 font-semibold">Contenido</p>
-                <ul className="mt-2 grid gap-1 list-disc list-inside">
-                    <li><a href="#responsable">1. Responsable del tratamiento</a></li>
-                    <li><a href="#datos">2. Datos que tratamos</a></li>
-                    <li><a href="#fines">3. Fines y bases legales</a></li>
-                    <li><a href="#comerciales">4. Comunicaciones comerciales</a></li>
-                    <li><a href="#cookies">5. Cookies y tecnologías similares</a></li>
-                    <li><a href="#terceros">6. Encargados y transferencias</a></li>
-                    <li><a href="#retencion">7. Plazos de conservación</a></li>
-                    <li><a href="#derechos">8. Derechos de las personas</a></li>
-                    <li><a href="#menores">9. Menores de edad</a></li>
-                    <li><a href="#seguridad">10. Seguridad</a></li>
-                    <li><a href="#cambios">11. Cambios a esta Política</a></li>
-                    <li><a href="#contacto">12. Contacto</a></li>
-                </ul>
+            <nav aria-label="Índice" className="mb-12 rounded-3xl bg-panel p-6 ring-1 ring-inset ring-linea">
+                <p className="font-bold">Contenido</p>
+                <ol className="text-base">
+                    <li><a href="#responsable">Responsable del tratamiento</a></li>
+                    <li><a href="#datos">Datos que tratamos</a></li>
+                    <li><a href="#fines">Fines y bases legales</a></li>
+                    <li><a href="#comerciales">Comunicaciones comerciales</a></li>
+                    <li><a href="#cookies">Cookies y tecnologías similares</a></li>
+                    <li><a href="#terceros">Encargados y transferencias</a></li>
+                    <li><a href="#retencion">Plazos de conservación</a></li>
+                    <li><a href="#derechos">Derechos de las personas</a></li>
+                    <li><a href="#menores">Menores de edad</a></li>
+                    <li><a href="#seguridad">Seguridad</a></li>
+                    <li><a href="#cambios">Cambios a esta Política</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ol>
             </nav>
 
             <h2 id="responsable">1. Responsable del tratamiento</h2>
@@ -183,6 +182,6 @@ export default function PrivacyPolicyPage() {
                 asesoría legal. Adáptalo a tus procesos internos y consúltalo con tu
                 asesor/a legal.
             </p>
-        </main>
+        </PaginaLegal>
     );
 }
