@@ -6,6 +6,7 @@
 import { CONEXIPEMA_URL } from '@/lib/evento';
 import {
     CONEXIGO_URL,
+    WHATSAPP_URL,
     serviciosEmpresas,
     serviciosVendedores,
 } from '@/lib/servicios';
@@ -211,3 +212,13 @@ export const columnasFooter: ColumnaNav[] = [
         ],
     },
 ];
+
+/** Redes de Hugo: las muestra el pie de página y las lee Google. */
+export const redes = [
+    { nombre: 'Instagram', href: 'https://www.instagram.com/hugoherreracoach', icono: 'instagramIcon.png' },
+    { nombre: 'Facebook', href: 'https://www.facebook.com/hugoherreracoach/', icono: 'facebookIcon.png' },
+    { nombre: 'TikTok', href: 'https://www.tiktok.com/@hugoherreracoach', icono: 'tiktokIcon.png' },
+    { nombre: 'LinkedIn', href: 'https://www.linkedin.com/in/hugoherreracoach/', icono: 'linkeinIcon.png' },
+    { nombre: 'WhatsApp', href: WHATSAPP_URL, icono: 'whatsappIcon.png' },
+    { nombre: 'YouTube', href: 'https://www.youtube.com/@hugoherreracoach', icono: 'youtubeIcon.png' },
+] as const;

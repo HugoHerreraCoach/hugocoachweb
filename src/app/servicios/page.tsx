@@ -9,15 +9,20 @@ import { ListaServicios } from '@/components/servicios/ListaServicios';
 import { LlamadaGratisCta } from '@/components/servicios/LlamadaGratisCta';
 import { VendedoresBand } from '@/components/servicios/VendedoresBand';
 import BarraLlamada from '@/components/ui/BarraLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { fichaServicios } from '@/lib/datos-estructurados';
 import { CONEXIPEMA_URL } from '@/lib/evento';
+import { metadatosPagina } from '@/lib/metadatos';
 import { CONEXIGO_URL } from '@/lib/servicios';
 
-export const metadata: Metadata = {
-    title: 'Servicios y precios para empresas | Hugo Herrera',
-    description:
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/servicios',
+    titulo: 'Servicios y precios para empresas | Hugo Herrera',
+    descripcion:
         'Sesión estratégica, taller full day, coaching para equipos, conferencia y Aceleración Comercial. Precios a la vista y todo incluido en el Perú.',
-};
+    vistaPrevia: 'servicios',
+});
 
 const otros = [
     { nombre: 'Eventos con Conexipema', texto: 'Mis eventos masivos de ventas y negocios.', href: CONEXIPEMA_URL },
@@ -28,6 +33,7 @@ const otros = [
 export default function ServiciosPage() {
     return (
         <>
+            <DatosEstructurados datos={fichaServicios} />
             <Seccion tono="papel" id="inicio" className="pb-16 pt-10 lg:pb-28 lg:pt-20">
                 <h1 className="t-heroe sube max-w-4xl">¿Qué necesita tu equipo?</h1>
                 <p className="t-guia sube mt-4 max-w-2xl text-suave [animation-delay:90ms] lg:mt-6">Toca una respuesta y mira qué te conviene y cuánto cuesta.</p>

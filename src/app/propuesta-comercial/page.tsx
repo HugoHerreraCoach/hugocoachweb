@@ -1,9 +1,14 @@
 import type { Metadata } from 'next';
 import { Propuesta } from '@/components/dossier/Propuesta';
+import { metadatosPagina } from '@/lib/metadatos';
 
 export const metadata: Metadata = {
-    title: 'Propuesta Comercial | Hugo Herrera',
-    description: 'Propuesta del Programa de Aceleración Comercial. Documento confidencial.',
+    ...metadatosPagina({
+        ruta: '/propuesta-comercial',
+        titulo: 'Propuesta Comercial | Hugo Herrera',
+        descripcion: 'Propuesta del Programa de Aceleración Comercial. Documento confidencial.',
+        vistaPrevia: 'propuesta',
+    }),
     robots: { index: false, follow: false },
 };
 

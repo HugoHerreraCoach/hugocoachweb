@@ -7,13 +7,18 @@ import { Intentos } from '@/components/historia/Intentos';
 import { EnlaceFlecha } from '@/components/ui/CtaButton';
 import { LlamadaGratisCta } from '@/components/servicios/LlamadaGratisCta';
 import BarraLlamada from '@/components/ui/BarraLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { Seccion } from '@/components/ui/Seccion';
+import { fichaHistoria } from '@/lib/datos-estructurados';
 import { CONEXIPEMA_URL, EVENTO } from '@/lib/evento';
+import { metadatosPagina } from '@/lib/metadatos';
 
-export const metadata: Metadata = {
-    title: 'Mi historia | Hugo Herrera',
-    description: 'Cinco fracasos y un método. La historia de Hugo Herrera, desde una hamburguesería en Cajamarca hasta entrenar a más de 120 equipos de ventas.',
-};
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/mi-historia',
+    titulo: 'Mi historia | Hugo Herrera',
+    descripcion: 'Cinco fracasos y un método. La historia de Hugo Herrera, desde una hamburguesería en Cajamarca hasta entrenar a más de 120 equipos de ventas.',
+    vistaPrevia: 'historia',
+});
 
 const pilares = [
     { titulo: 'Jefes que dirigen', texto: 'Con un plan y números claros, no solo con órdenes.' },
@@ -51,6 +56,7 @@ const hoy = [
 export default function MiHistoriaPage() {
     return (
         <>
+            <DatosEstructurados datos={fichaHistoria} />
             <div className="hilo pointer-events-none fixed inset-x-0 top-16 z-40 h-1 origin-left scale-x-0 bg-marca lg:top-[72px]" aria-hidden="true" />
 
             {/* Escena 1: se entra por el final del primer negocio, no por el currículum. */}
@@ -60,6 +66,7 @@ export default function MiHistoriaPage() {
                     alt="Puesto de hamburguesas en la cochera de una casa, el primer negocio de Hugo Herrera"
                     fill
                     priority
+                    fetchPriority="high"
                     sizes="100vw"
                     className="foto-asienta -z-10 object-cover object-[45%_50%]"
                 />

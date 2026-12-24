@@ -55,6 +55,7 @@ export default function HeroHome() {
                         width={1000}
                         height={1500}
                         priority
+                        fetchPriority="high"
                         sizes="(min-width: 1024px) 480px, 300px"
                         className="absolute left-1/2 top-0 h-auto w-[19rem] max-w-none -translate-x-1/2 lg:top-auto lg:bottom-0 lg:w-[30rem]"
                     />

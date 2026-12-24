@@ -7,18 +7,31 @@ import BarraLlamada from '@/components/ui/BarraLlamada';
 import { CitaCliente, type Cita } from '@/components/ui/CitaCliente';
 import { EnlaceFlecha } from '@/components/ui/CtaButton';
 import { CtaLlamada } from '@/components/ui/CtaLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { FaqLista, type PreguntaFaq } from '@/components/ui/FaqLista';
 import { HeroFoto } from '@/components/ui/HeroFoto';
 import { ListaIncluye } from '@/components/ui/ListaIncluye';
 import { ParaQuien } from '@/components/ui/ParaQuien';
 import { Precio } from '@/components/ui/Precio';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { fichaServicio, migas } from '@/lib/datos-estructurados';
+import { metadatosPagina } from '@/lib/metadatos';
 import { EQUIPO, PRECIOS, formatUsd } from '@/lib/precios-servicios';
 
-export const metadata: Metadata = {
-    title: 'Coaching de ventas 1:1 | Hugo Herrera',
-    description: `Cuatro semanas uno a uno con Hugo Herrera para vender con método y comisionar todos los meses. ${formatUsd(PRECIOS.coaching1a1)}, con garantía.`,
-};
+const descripcion =
+    `Cuatro semanas uno a uno con Hugo Herrera para vender con método y comisionar todos los meses. ${formatUsd(PRECIOS.coaching1a1)}, con garantía.`;
+
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/servicios/coaching',
+    titulo: 'Coaching de ventas 1:1 | Hugo Herrera',
+    descripcion,
+    vistaPrevia: 'coaching',
+});
+
+const fichas = [
+    fichaServicio({ nombre: 'Coaching de ventas 1:1', descripcion, ruta: '/servicios/coaching', monto: PRECIOS.coaching1a1 }),
+    migas(['Servicios', '/servicios'], ['Coaching de ventas 1:1', '/servicios/coaching']),
+];
 
 const NOTA = '20 minutos con un asesor de mi equipo. Las sesiones del programa sí son conmigo.';
 
@@ -71,6 +84,7 @@ const preguntas: PreguntaFaq[] = [
 export default function CoachingPage() {
     return (
         <>
+            <DatosEstructurados datos={fichas} />
             <HeroFoto
                 titulo="Comisiona todos los meses, no solo en los buenos."
                 texto="Cuatro semanas conmigo, uno a uno, para que dejes de improvisar y vendas con tu propio método."

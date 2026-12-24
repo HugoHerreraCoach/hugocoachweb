@@ -6,12 +6,15 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { LlamadaGratisCta } from '@/components/servicios/LlamadaGratisCta';
 import { Encabezado, Seccion, type Tono } from '@/components/ui/Seccion';
+import { metadatosPagina } from '@/lib/metadatos';
 import { recursos, type Recurso } from '@/lib/recursos';
 
-export const metadata: Metadata = {
-    title: 'Guías de ventas gratis | Hugo Herrera',
-    description: 'Cinco guías gratuitas para vender mejor: objeciones, preguntas para calificar clientes, seguimiento por WhatsApp, diagnóstico comercial y capacitación.',
-};
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/recursos',
+    titulo: 'Guías de ventas gratis | Hugo Herrera',
+    descripcion: 'Cinco guías gratuitas para vender mejor: objeciones, preguntas para calificar clientes, seguimiento por WhatsApp, diagnóstico comercial y capacitación.',
+    vistaPrevia: 'recursos',
+});
 
 function Grupo({ titulo, tono, lista }: { titulo: string; tono: Tono; lista: Recurso[] }) {
     return (
