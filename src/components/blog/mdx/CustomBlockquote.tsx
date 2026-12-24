@@ -1,19 +1,10 @@
 // src/components/blog/mdx/CustomBlockquote.tsx
 
-import { Quote } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-interface CustomBlockquoteProps {
-    children: ReactNode;
-}
-
-export const CustomBlockquote = ({ children }: CustomBlockquoteProps) => {
-    return (
-        <blockquote className="my-10 rounded-r-lg border-l-4 border-blue-500 bg-gray-800/50 p-6 relative">
-            <Quote className="absolute -top-5 -left-6 size-12 text-blue-600" aria-hidden="true" />
-            <div className="prose prose-invert prose-xl italic prose-p:text-gray-200">
-                {children}
-            </div>
-        </blockquote>
-    );
-};
+/** La idea que queremos que se recuerde: grande y sola. */
+export const CustomBlockquote = ({ children }: { children: ReactNode }) => (
+    <blockquote className="my-12 border-y-2 border-texto py-8 text-[1.5rem] font-extrabold leading-[1.2] tracking-[-0.03em] text-balance lg:my-16 lg:py-12 lg:text-[2.25rem] [&_p]:m-0">
+        {children}
+    </blockquote>
+);

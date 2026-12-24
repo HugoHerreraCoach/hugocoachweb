@@ -16,8 +16,7 @@ import { headers } from "next/headers";
 // 2. Configura cada fuente para que use una variable CSS
 const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-montserrat", // Variable para la fuente principal
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-montserrat", // Variable para la fuente principal (archivo variable: un solo peso de descarga)
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -44,10 +43,22 @@ const tangerine = Tangerine({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Hugo Herrera Coach",
-  description: "Sitio web de coaching profesional de Hugo Herrera",
-};
+/** Los subdominios son embudos aparte: conservan sus metadatos de siempre. */
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  if (headersList.get("x-is-subdomain") === "true") {
+    return { title: "Hugo Herrera Coach", description: "Sitio web de coaching profesional de Hugo Herrera" };
+  }
+  const title = "Hugo Herrera | Entrenamiento de ventas para empresas en Perú";
+  const description =
+    "Entreno a tu equipo de ventas en tu propia empresa: práctica con llamadas reales, seguimiento de 3 meses y garantía por contrato. En todo el Perú.";
+  return {
+    metadataBase: new URL("https://www.hugoherreracoach.com"),
+    title,
+    description,
+    openGraph: { title, description, locale: "es_PE", type: "website", images: ["/images/casosdeexito/unialfaInmobiliaria.jpg"] },
+  };
+}
 
 export default async function RootLayout({
   children,
@@ -58,7 +69,9 @@ export default async function RootLayout({
   const isSubdomain = headersList.get('x-is-subdomain') === 'true';
 
   return (
-    <html lang="es">
+    // La variable de la fuente va también en <html>: Tailwind resuelve `--font-sans` en la raíz y,
+    // si solo está en <body>, el navegador cae a la fuente del sistema. Los subdominios se dejan como estaban.
+    <html lang="es" className={isSubdomain ? undefined : montserrat.variable}>
       <body
         className={`${montserrat.variable} ${barlow.variable} ${barlowCondensed.variable} ${tangerine.variable} antialiased`}
       >

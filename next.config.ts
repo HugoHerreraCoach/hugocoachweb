@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
     // Next 16 solo acepta las calidades listadas: 75 (por defecto) y 60 para fotos grandes de tarjetas.
     qualities: [60, 75],
+    // Portadas de los testimonios en video.
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
   async redirects() {
     return [

@@ -29,15 +29,15 @@ function FilaEnlace({ enlace, onNavegar }: FilaEnlaceProps) {
       onClick={onNavegar}
       className={`group/fila block rounded-lg border-l-2 transition-colors focus-visible:bg-white/5 ${
         enlace.destacado
-          ? 'border-[#0a4afc] bg-[#0a4afc]/10 hover:bg-[#0a4afc]/15'
+          ? 'border-marca bg-marca/10 hover:bg-marca/15'
           : 'border-transparent hover:bg-white/5'
       } px-3 py-2.5`}
     >
       <span className="flex items-center gap-1.5 font-semibold text-white">
         {enlace.etiqueta}
-        {enlace.externo && <ArrowUpRight size={14} className="text-slate-500 group-hover/fila:text-[#4d8bff]" aria-hidden="true" />}
+        {enlace.externo && <ArrowUpRight size={14} className="text-suave group-hover/fila:text-acento" aria-hidden="true" />}
       </span>
-      {enlace.descripcion && <span className="mt-0.5 block text-sm leading-snug text-slate-400">{enlace.descripcion}</span>}
+      {enlace.descripcion && <span className="mt-0.5 block text-sm leading-snug text-suave">{enlace.descripcion}</span>}
     </Link>
   );
 }
@@ -55,9 +55,9 @@ interface PanelColumnaProps {
 
 function PanelColumna({ columna, onNavegar, principal = true, secundaria = false }: PanelColumnaProps) {
   return (
-    <div className={`p-2 ${secundaria ? 'border-l border-slate-800 bg-slate-950' : ''}`}>
+    <div className={`p-2 ${secundaria ? 'border-l border-linea bg-panel' : ''}`}>
       {columna.titulo && (
-        <p className="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-widest text-slate-500">{columna.titulo}</p>
+        <p className="px-3 pb-1 pt-2 text-sm font-semibold text-suave">{columna.titulo}</p>
       )}
       <ul className="space-y-0.5">
         {columna.enlaces.map((enlace) => (
@@ -67,12 +67,12 @@ function PanelColumna({ columna, onNavegar, principal = true, secundaria = false
         ))}
       </ul>
       {columna.pie && (
-        <div className="mt-2 border-t border-slate-800 pt-2">
+        <div className="mt-2 border-t border-linea pt-2">
           <Link
             href={columna.pie.href}
             onClick={onNavegar}
             className={`group/pie flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/5 ${
-              principal ? 'text-[#4d8bff] hover:text-white' : 'text-slate-400 hover:text-white'
+              principal ? 'text-acento hover:text-white' : 'text-suave hover:text-white'
             }`}
           >
             {columna.pie.etiqueta}
@@ -153,9 +153,9 @@ export default function Menu() {
   };
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-slate-800 bg-black text-white">
-      <div className="container mx-auto flex h-16 items-stretch justify-between px-4 lg:h-[72px] lg:px-8">
-        <Link href="/" className="flex items-center text-xl font-bold uppercase tracking-wider lg:text-2xl" onClick={cerrarTodo}>
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-white/10 bg-black text-white" data-tono="negro">
+      <div className="contenido flex h-16 items-stretch justify-between lg:h-[72px]">
+        <Link href="/" className="flex items-center text-xl font-extrabold uppercase tracking-tight lg:text-2xl" onClick={cerrarTodo}>
           HUGO HERRERA
         </Link>
 
@@ -164,7 +164,7 @@ export default function Menu() {
           {navPrincipal.map((item) => {
             const activo = estaActivo(item);
             const estiloBase = `flex h-full items-center gap-1.5 border-b-2 px-3 text-[15px] font-medium transition-colors xl:px-4 ${
-              activo ? 'border-[#0a4afc] text-white' : 'border-transparent text-slate-300 hover:text-white'
+              activo ? 'border-marca text-white' : 'border-transparent text-suave hover:text-white'
             }`;
 
             if (item.tipo === 'enlace' && item.href) {
@@ -178,7 +178,7 @@ export default function Menu() {
                   className={estiloBase}
                 >
                   {item.etiqueta}
-                  {item.externo && <ArrowUpRight size={13} className="text-slate-500" aria-hidden="true" />}
+                  {item.externo && <ArrowUpRight size={13} className="text-suave" aria-hidden="true" />}
                 </Link>
               );
             }
@@ -218,7 +218,7 @@ export default function Menu() {
                     }`}
                   >
                     <div
-                      className={`grid overflow-hidden rounded-b-xl border border-t-0 border-slate-800 bg-black shadow-2xl shadow-black/70 ${
+                      className={`grid overflow-hidden rounded-b-xl border border-t-0 border-linea bg-black shadow-2xl shadow-black/70 ${
                         dosColumnas ? 'grid-cols-2' : ''
                       }`}
                     >
@@ -245,9 +245,9 @@ export default function Menu() {
             target="_blank"
             rel="noopener noreferrer"
             title="Videollamada gratuita de 20 min con un asesor del equipo de Hugo"
-            className="whitespace-nowrap rounded-lg bg-[#0a4afc] px-4 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#0b3ccf] active:scale-[0.98] xl:px-5"
+            className="whitespace-nowrap rounded-full bg-marca px-5 py-2.5 text-[15px] font-bold text-white transition-colors hover:bg-marca-oscura active:scale-[0.98] xl:px-5"
           >
-            Llamada con mi equipo
+            Agendar llamada gratis
           </Link>
         </div>
 

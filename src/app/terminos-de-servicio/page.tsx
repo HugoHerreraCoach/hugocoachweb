@@ -1,5 +1,6 @@
 // app/terminos-de-servicio/page.tsx
 import type { Metadata } from "next";
+import { PaginaLegal } from "@/components/legal/PaginaLegal";
 
 export const metadata: Metadata = {
     title: "Términos de Servicio | Hugo Herrera Coach",
@@ -27,13 +28,11 @@ export default function TermsPage() {
     };
 
     return (
-        <main className="mx-auto max-w-4xl px-6 py-12 prose prose-neutral">
+        <PaginaLegal titulo="Términos de Servicio" actualizado={LAST_UPDATED}>
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
-            <h1>Términos de Servicio</h1>
-            <p><strong>Última actualización:</strong> {LAST_UPDATED}</p>
 
             <p>
                 Bienvenido a <strong>hugoherreracoach.com</strong> (el “Sitio”). Al acceder
@@ -137,6 +136,6 @@ export default function TermsPage() {
                 Nota informativa: este texto es una plantilla general y no constituye
                 asesoría legal. Adáptalo a tus procesos y consúltalo con tu asesor/a legal.
             </p>
-        </main>
+        </PaginaLegal>
     );
 }

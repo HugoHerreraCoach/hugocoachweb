@@ -1,88 +1,62 @@
-//src/app/recursos/page.tsx
+// src/app/recursos/page.tsx
 
-import { ResourceCard } from '@/components/ui/ResourceCard';
-// Importamos los íconos
-import { Map, ListChecks, Activity, GraduationCap, MessagesSquare } from 'lucide-react';
 import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { LlamadaGratisCta } from '@/components/servicios/LlamadaGratisCta';
+import { Encabezado, Seccion, type Tono } from '@/components/ui/Seccion';
+import { recursos, type Recurso } from '@/lib/recursos';
 
-// Metadatos para SEO y posicionamiento
 export const metadata: Metadata = {
-    title: 'Recursos | Hugo Herrera Coach',
-    description: 'Recursos gratuitoa para mejorar tus ventas.',
+    title: 'Guías de ventas gratis | Hugo Herrera',
+    description: 'Cinco guías gratuitas para vender mejor: objeciones, preguntas para calificar clientes, seguimiento por WhatsApp, diagnóstico comercial y capacitación.',
 };
 
-
-// Separamos los datos del diseño. Esto es escalable.
-const resourcesData = [
-    {
-        tag: 'PARA VENDEDORES',
-        title: 'Mapa Definitivo de Objeciones',
-        description: 'El sistema probado para desarmar la excusa, descubrir la objeción real y tomar el control de la conversación para provocar el cierre.',
-        ctaText: 'Obtener Sistema',
-        ctaLink: '/recursos/objeciones',
-        icon: <Map className="h-6 w-6 text-slate-600" />
-    },
-    {
-        tag: 'PARA VENDEDORES',
-        title: '50 Preguntas Estratégicas de Calificación',
-        description: 'Deja de perder tu tiempo con prospectos que no van a comprar. Este es el guion de preguntas exacto para filtrar a los curiosos y detectar a los compradores reales en minutos.',
-        ctaText: 'Obtener Guion',
-        ctaLink: '/recursos/preguntas',
-        icon: <ListChecks className="h-6 w-6 text-slate-600" />
-    },
-    {
-        tag: 'PARA DUEÑOS DE NEGOCIO',
-        title: 'Radiografía de tu Sistema Comercial',
-        description: 'La herramienta de diagnóstico para dueños que están cansados de "apagar fuegos". Identifica los 15 errores ocultos que frenan tu crecimiento y obtén claridad total sobre qué palanca mover para escalar.',
-        ctaText: 'Obtener Diagnóstico',
-        ctaLink: '/recursos/radiografia',
-        icon: <Activity className="h-6 w-6 text-slate-600" />
-    },
-    {
-        tag: 'PARA LÍDERES DE EQUIPO',
-        title: 'Sistema de Capacitación de 30 Días',
-        description: 'El plan de estudios probado para transformar a un vendedor nuevo en un cerrador de élite. Deja de repetir la misma capacitación, instala un sistema que construya a tu equipo por ti.',
-        ctaText: 'Obtener Plan de Acción',
-        ctaLink: '/recursos/capacitacion',
-        icon: <GraduationCap className="h-6 w-6 text-slate-600" />
-    },
-    {
-        tag: 'PARA VENDEDORES',
-        title: 'Plantillas de Seguimiento por WhatsApp',
-        description: 'La estrategia de 7 días para convertir conversaciones en ventas sin sonar insistente y sin dejar que los prospectos se enfríen.',
-        ctaText: 'Obtener Plantillas',
-        ctaLink: '/recursos/seguimiento', // La URL de la página que ya creaste
-        icon: <MessagesSquare className="h-6 w-6 text-slate-600" /> // El nuevo ícono
-    }
-];
+function Grupo({ titulo, tono, lista }: { titulo: string; tono: Tono; lista: Recurso[] }) {
+    return (
+        <Seccion tono={tono}>
+            <h2 className="t-titulo aparece">{titulo}</h2>
+            <ul className={`mt-8 grid gap-3 lg:mt-14 lg:gap-6 ${lista.length === 3 ? 'xl:grid-cols-3' : 'lg:grid-cols-2'}`}>
+                {lista.map((recurso) => (
+                    <li key={recurso.id}>
+                        <Link
+                            href={`/recursos/${recurso.id}`}
+                            className="group grid h-full grid-cols-[6.5rem_1fr] items-center gap-5 rounded-[2rem] bg-panel p-4 ring-1 ring-inset ring-linea transition-[scale,box-shadow] duration-200 hover:ring-2 hover:ring-acento active:scale-[0.98] lg:p-6"
+                        >
+                            <Image
+                                src={recurso.portada.src}
+                                alt=""
+                                width={recurso.portada.width}
+                                height={recurso.portada.height}
+                                sizes="104px"
+                                className="h-auto w-full rounded-lg"
+                            />
+                            <span className="min-w-0">
+                                <span className="block text-xl font-extrabold leading-tight tracking-tight text-balance">{recurso.titulo}</span>
+                                <span className="mt-2 block text-base leading-snug text-suave">{recurso.texto}</span>
+                                <span className="mt-3 inline-flex items-center gap-1.5 text-base font-bold text-acento">
+                                    Recibir gratis
+                                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                </span>
+                            </span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </Seccion>
+    );
+}
 
 export default function RecursosPage() {
     return (
-        <div className="bg-slate-50">
-            <div className="container mx-auto max-w-7xl px-4 py-20 lg:py-28">
-                <div className="mx-auto max-w-4xl text-center">
-                    <h1 className="text-4xl font-bold tracking-tight text-slate-900 lg:text-5xl text-balance">
-                        Sistemas de Venta Gratuitos para Ejecutar Hoy
-                    </h1>
-                    <p className="mt-6 text-xl leading-relaxed text-slate-600">
-                        Menos teoría, más herramientas. Escoge el sistema que necesitas para escalar tus resultados. Cada recurso es una pieza probada de mi metodología, diseñada para ser implementada, no solo leída.
-                    </p>
-                </div>
-
-                <div className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2">
-                    {resourcesData.map((resource) => (
-                        <ResourceCard
-                            key={resource.title}
-                            tag={resource.tag}
-                            title={resource.title}
-                            description={resource.description}
-                            ctaText={resource.ctaText}
-                            ctaLink={resource.ctaLink}
-                            icon={resource.icon}
-                        />
-                    ))}
-                </div>
-            </div>
-        </div>
+        <>
+            <Seccion className="pb-6 pt-14 lg:pb-10 lg:pt-28">
+                <Encabezado como="h1" titulo="Guías gratis para vender mejor." texto="Las mismas herramientas que uso con los equipos que entreno. Elige una y te llega al correo." />
+            </Seccion>
+            <Grupo titulo="Si vendes" tono="negro" lista={recursos.filter((recurso) => recurso.para === 'vendedores')} />
+            <Grupo titulo="Si diriges un equipo" tono="papel" lista={recursos.filter((recurso) => recurso.para === 'equipos')} />
+            <LlamadaGratisCta titulo="¿Quieres que lo hagamos juntos?" />
+        </>
     );
 }
