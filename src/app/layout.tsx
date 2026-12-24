@@ -10,6 +10,8 @@ import {
 import "./globals.css";
 import Menu from "@/components/layout/Menu";
 import Footer from "@/components/layout/Footer";
+import Medicion from "@/components/layout/Medicion";
+import { SITIO, metadatosInicio } from "@/lib/metadatos";
 
 import { headers } from "next/headers";
 
@@ -17,8 +19,17 @@ import { headers } from "next/headers";
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat", // Variable para la fuente principal (archivo variable: un solo peso de descarga)
-  style: ["normal", "italic"],
   display: "swap",
+});
+
+// Solo Montserrat normal se descarga por adelantado. Las demás se piden cuando una página las usa:
+// adelantarlas todas retrasaba casi un segundo la portada en el celular.
+const montserratCursiva = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat-cursiva",
+  style: "italic",
+  display: "swap",
+  preload: false,
 });
 
 const barlow = Barlow({
@@ -27,6 +38,7 @@ const barlow = Barlow({
   weight: ["400", "700"],
   style: ["normal", "italic"],
   display: "swap",
+  preload: false,
 });
 
 const barlowCondensed = Barlow_Condensed({
@@ -34,6 +46,7 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed", // Variable para Barlow Condensed
   weight: ["400", "700"],
   display: "swap",
+  preload: false,
 });
 
 const tangerine = Tangerine({
@@ -41,7 +54,14 @@ const tangerine = Tangerine({
   variable: "--font-tangerine", // Variable para Tangerine
   weight: ["400", "700"],
   display: "swap",
+  preload: false,
 });
+
+/**
+ * Medición de visitas y clics, apagada por decisión de Hugo (24-dic-2026): Vercel la cobra por uso.
+ * Para encenderla: activar Web Analytics en Vercel, poner `true` aquí y publicar.
+ */
+const MEDICION_ACTIVA: boolean = false;
 
 /** Los subdominios son embudos aparte: conservan sus metadatos de siempre. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,15 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
   if (headersList.get("x-is-subdomain") === "true") {
     return { title: "Hugo Herrera Coach", description: "Sitio web de coaching profesional de Hugo Herrera" };
   }
-  const title = "Hugo Herrera | Entrenamiento de ventas para empresas en Perú";
-  const description =
-    "Entreno a tu equipo de ventas en tu propia empresa: práctica con llamadas reales, seguimiento de 3 meses y garantía por contrato. En todo el Perú.";
-  return {
-    metadataBase: new URL("https://www.hugoherreracoach.com"),
-    title,
-    description,
-    openGraph: { title, description, locale: "es_PE", type: "website", images: ["/images/casosdeexito/unialfaInmobiliaria.jpg"] },
-  };
+  // Cada página define lo suyo con `metadatosPagina`; esto cubre a las que no.
+  return { metadataBase: new URL(SITIO), title: metadatosInicio.title, description: metadatosInicio.description };
 }
 
 export default async function RootLayout({
@@ -73,11 +86,12 @@ export default async function RootLayout({
     // si solo está en <body>, el navegador cae a la fuente del sistema. Los subdominios se dejan como estaban.
     <html lang="es" className={isSubdomain ? undefined : montserrat.variable}>
       <body
-        className={`${montserrat.variable} ${barlow.variable} ${barlowCondensed.variable} ${tangerine.variable} antialiased`}
+        className={`${montserrat.variable} ${montserratCursiva.variable} ${barlow.variable} ${barlowCondensed.variable} ${tangerine.variable} antialiased`}
       >
         {!isSubdomain && <Menu />}
         <main>{children}</main>
         {!isSubdomain && <Footer />}
+        {MEDICION_ACTIVA && !isSubdomain && <Medicion />}
       </body>
     </html>
   );

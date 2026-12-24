@@ -2,17 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { columnasFooter } from '@/lib/navegacion';
-import { WHATSAPP_URL } from '@/lib/servicios';
-
-const redes = [
-    { nombre: 'Instagram', href: 'https://www.instagram.com/hugoherreracoach', icono: 'instagramIcon.png' },
-    { nombre: 'Facebook', href: 'https://www.facebook.com/hugoherreracoach/', icono: 'facebookIcon.png' },
-    { nombre: 'TikTok', href: 'https://www.tiktok.com/@hugoherreracoach', icono: 'tiktokIcon.png' },
-    { nombre: 'LinkedIn', href: 'https://www.linkedin.com/in/hugoherreracoach/', icono: 'linkeinIcon.png' },
-    { nombre: 'WhatsApp', href: WHATSAPP_URL, icono: 'whatsappIcon.png' },
-    { nombre: 'YouTube', href: 'https://www.youtube.com/@hugoherreracoach', icono: 'youtubeIcon.png' },
-] as const;
+import { columnasFooter, redes } from '@/lib/navegacion';
 
 const legales = [
     { etiqueta: 'Política de Privacidad', href: '/politica-de-privacidad' },

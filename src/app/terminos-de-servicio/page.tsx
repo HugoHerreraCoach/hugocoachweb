@@ -1,13 +1,15 @@
 // app/terminos-de-servicio/page.tsx
 import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/legal/PaginaLegal";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-    title: "Términos de Servicio | Hugo Herrera Coach",
-    description:
+export const metadata: Metadata = metadatosPagina({
+    ruta: "/terminos-de-servicio",
+    titulo: "Términos de Servicio | Hugo Herrera Coach",
+    descripcion:
         "Condiciones de uso del sitio, contratación de productos/servicios, propiedad intelectual, limitación de responsabilidad y reembolsos.",
-    alternates: { canonical: "/terminos-de-servicio" },
-};
+    vistaPrevia: "inicio",
+});
 
 const LAST_UPDATED = "19 de agosto de 2025";
 const CONTACT_EMAIL = "soporte@hugoherreracoach.com";

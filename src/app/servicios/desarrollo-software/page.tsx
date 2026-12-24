@@ -5,13 +5,26 @@ import { LlamadaGratisCta } from '@/components/servicios/LlamadaGratisCta';
 import { AntesDespues } from '@/components/software/AntesDespues';
 import { CitaCliente, type Cita } from '@/components/ui/CitaCliente';
 import { CtaLlamada } from '@/components/ui/CtaLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { HeroFoto } from '@/components/ui/HeroFoto';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { fichaServicio, migas } from '@/lib/datos-estructurados';
+import { metadatosPagina } from '@/lib/metadatos';
 
-export const metadata: Metadata = {
-    title: 'Software y embudos a medida para vender | Hugo Herrera',
-    description: 'Páginas, embudos y sistemas internos hechos a la medida de tu proceso de ventas. Los diseña un equipo que vende, no solo que programa.',
-};
+const descripcion =
+    'Páginas, embudos y sistemas internos hechos a la medida de tu proceso de ventas. Los diseña un equipo que vende, no solo que programa.';
+
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/servicios/desarrollo-software',
+    titulo: 'Software y embudos a medida para vender | Hugo Herrera',
+    descripcion,
+    vistaPrevia: 'software',
+});
+
+const fichas = [
+    fichaServicio({ nombre: 'Software y embudos a medida', descripcion, ruta: '/servicios/desarrollo-software' }),
+    migas(['Servicios', '/servicios'], ['Software y embudos a medida', '/servicios/desarrollo-software']),
+];
 
 /** Este servicio usa otra agenda: la atiende el asesor de tecnología. */
 const AGENDA_SOFTWARE_URL = 'https://calendly.com/hugoherrerateam-imtt/30min';
@@ -46,6 +59,7 @@ const citas: Cita[] = [
 export default function SoftwareParaEmpresasPage() {
     return (
         <>
+            <DatosEstructurados datos={fichas} />
             <HeroFoto
                 titulo="Tu proceso de ventas, hecho software."
                 texto="Páginas, embudos y sistemas a medida, diseñados por un equipo que también vende todos los días."

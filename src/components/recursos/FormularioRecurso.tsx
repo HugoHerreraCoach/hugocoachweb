@@ -5,6 +5,7 @@
 
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import { track } from '@vercel/analytics';
 import { BotonEnviar, CampoTexto } from '@/components/ui/Campo';
 import type { ResourceIdentifier, SubscribePayload } from '@/lib/types';
 
@@ -33,6 +34,7 @@ export function FormularioRecurso({ recurso }: { recurso: ResourceIdentifier }) 
             const resultado = await respuesta.json();
             if (!respuesta.ok) throw new Error(resultado.message);
 
+            track('Pedir guía', { guia: recurso });
             sessionStorage.setItem('leadName', payload.name);
             sessionStorage.setItem('leadEmail', payload.email);
             window.location.href = `/recursos/gracias?recurso=${recurso}`;

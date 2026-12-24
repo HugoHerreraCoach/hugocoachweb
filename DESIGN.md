@@ -66,3 +66,12 @@ Ningún texto baja de 13 px. Los campos de formulario usan 17 px para que el iPh
 ## Antes de publicar
 
 Revisa 320, 390, 768, 1280 y 1920 px, sin desplazamiento horizontal. Prueba con teclado. En la propuesta, guarda el PDF y confirma que salgan 7 hojas.
+
+## Al crear una página
+
+1. **Título, descripción y dirección oficial:** usa `metadatosPagina` (`src/lib/metadatos.ts`). Así cada enlace muestra lo suyo en WhatsApp y LinkedIn.
+2. **Vista previa:** agrega su titular en `scripts/vistas-previas.mjs` y ejecuta `node scripts/vistas-previas.mjs nombre`. Los artículos usan su propia foto.
+3. **Mapa del sitio:** agrega la ruta en `src/app/sitemap.ts`. Los artículos y las guías entran solos.
+4. **Ficha para Google:** si es un servicio, usa `fichaServicio` y `migas` (`src/lib/datos-estructurados.ts`). Solo con datos que se ven en la página.
+5. **Medición:** está apagada (`MEDICION_ACTIVA` en `src/app/layout.tsx`). Al encenderla, `Medicion.tsx` cuenta sola los botones de agendar y WhatsApp. Nunca envíes nombres, correos ni teléfonos.
+6. **Letras y foto principal:** solo Montserrat normal se descarga por adelantado. La foto de la primera pantalla lleva `priority` y `fetchPriority="high"`.

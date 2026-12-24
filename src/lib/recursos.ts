@@ -2,6 +2,7 @@
 // Las guías gratuitas: un solo lugar para la lista, cada página, la confirmación y el blog.
 
 import type { Metadata } from 'next';
+import { metadatosPagina } from '@/lib/metadatos';
 import type { ResourceIdentifier } from '@/lib/types';
 
 export interface Recurso {
@@ -60,6 +61,11 @@ export const recursos: Recurso[] = [
 export const recursoPorId = (id: string | null): Recurso | undefined => recursos.find((recurso) => recurso.id === id);
 
 export function metadatosRecurso(id: ResourceIdentifier): Metadata {
-    const recurso = recursoPorId(id);
-    return { title: `${recurso?.titulo} | Guía gratis de Hugo Herrera`, description: recurso?.texto };
+    const recurso = recursos.find((guia) => guia.id === id) as Recurso;
+    return metadatosPagina({
+        ruta: `/recursos/${id}`,
+        titulo: `${recurso.titulo} | Guía gratis de Hugo Herrera`,
+        descripcion: recurso.texto,
+        vistaPrevia: `guia-${id}`,
+    });
 }

@@ -8,15 +8,27 @@ import BarraLlamada from '@/components/ui/BarraLlamada';
 import { CitaCliente, type Cita } from '@/components/ui/CitaCliente';
 import { EnlaceFlecha } from '@/components/ui/CtaButton';
 import { CtaLlamada } from '@/components/ui/CtaLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { HeroFoto } from '@/components/ui/HeroFoto';
 import { Logos } from '@/components/ui/Logos';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { fichaServicio, migas } from '@/lib/datos-estructurados';
+import { metadatosPagina } from '@/lib/metadatos';
 
-export const metadata: Metadata = {
-    title: 'Conferencias y talleres de ventas para empresas | Hugo Herrera',
-    description:
-        'Conferencias y talleres de ventas en los que tu equipo practica y se lleva un guion. Desde USD 2,000, todo incluido en el Perú. Si no te sirve, no me pagas.',
-};
+const descripcion =
+    'Conferencias y talleres de ventas en los que tu equipo practica y se lleva un guion. Desde USD 2,000, todo incluido en el Perú. Si no te sirve, no me pagas.';
+
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/servicios/conferencias',
+    titulo: 'Conferencias y talleres de ventas para empresas | Hugo Herrera',
+    descripcion,
+    vistaPrevia: 'conferencias',
+});
+
+const fichas = [
+    fichaServicio({ nombre: 'Conferencias y talleres de ventas', descripcion, ruta: '/servicios/conferencias' }),
+    migas(['Servicios', '/servicios'], ['Conferencias y talleres de ventas', '/servicios/conferencias']),
+];
 
 const temas = [
     { titulo: 'Responder «está caro»', texto: 'Y también «lo voy a pensar». Tu equipo practica qué decir hasta que le sale natural.' },
@@ -69,6 +81,7 @@ const pasos = [
 export default function ConferenciasPage() {
     return (
         <>
+            <DatosEstructurados datos={fichas} />
             <HeroFoto
                 titulo="Menos aplausos. Más ventas."
                 texto="Una conferencia en la que tu equipo practica y sale con un guion que puede usar al día siguiente."

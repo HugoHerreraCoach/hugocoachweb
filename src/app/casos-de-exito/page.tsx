@@ -12,12 +12,15 @@ import { CtaLlamada } from '@/components/ui/CtaLlamada';
 import { HeroFoto } from '@/components/ui/HeroFoto';
 import { Logos } from '@/components/ui/Logos';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { metadatosPagina } from '@/lib/metadatos';
 
-export const metadata: Metadata = {
-    title: 'Casos de éxito y reseñas | Hugo Herrera',
-    description:
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/casos-de-exito',
+    titulo: 'Casos de éxito y reseñas | Hugo Herrera',
+    descripcion:
         'Empresas y equipos de ventas que ya trabajaron con Hugo Herrera: videos, más de 180 reseñas en Google con 4.9 de calificación y eventos en 8 ciudades del Perú.',
-};
+    vistaPrevia: 'casos',
+});
 
 const RESENAS_GOOGLE_URL =
     'https://www.google.com/search?q=Hugo+Herrera+Coach+Opiniones&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-EwD0jM5nya9iE3X-y2aq5X2sfMZg5mwQ0sa1YSFAiKjcE78QCnqQNnweQ_rLcKaoHYX5YiPkPyxPch_M-pNmK00AOeUL-LQMDazu1R-6-W2WKwu1og%3D%3D';

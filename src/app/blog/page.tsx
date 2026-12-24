@@ -7,11 +7,14 @@ import { FilaArticulo } from '@/components/blog/FilaArticulo';
 import { EnlaceFlecha } from '@/components/ui/CtaButton';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
 import { posts } from '@/lib/blog-posts';
+import { metadatosPagina } from '@/lib/metadatos';
 
-export const metadata: Metadata = {
-    title: 'Blog de ventas | Hugo Herrera',
-    description: 'Guiones, métodos y mentalidad para vender mejor. Artículos cortos de Hugo Herrera para vendedores y dueños de negocio.',
-};
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/blog',
+    titulo: 'Blog de ventas | Hugo Herrera',
+    descripcion: 'Guiones, métodos y mentalidad para vender mejor. Artículos cortos de Hugo Herrera para vendedores y dueños de negocio.',
+    vistaPrevia: 'blog',
+});
 
 export default function BlogPage() {
     const destacado = posts.find((post) => post.featured) ?? posts[0];
@@ -27,6 +30,7 @@ export default function BlogPage() {
                         alt=""
                         fill
                         priority
+                        fetchPriority="high"
                         sizes="(min-width: 1024px) 1200px, 100vw"
                         className="-z-10 object-cover object-[62%_50%] transition-transform duration-700 group-hover:scale-[1.03]"
                     />

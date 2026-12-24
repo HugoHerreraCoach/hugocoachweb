@@ -24,6 +24,7 @@ export function PaginaRecurso({ id }: { id: ResourceIdentifier }) {
                         height={recurso.portada.height}
                         sizes="112px"
                         priority
+                        fetchPriority="high"
                         className="h-auto w-full rounded-lg lg:hidden"
                     />
                     <div>

@@ -9,20 +9,32 @@ import BarraLlamada from '@/components/ui/BarraLlamada';
 import { CitaCliente, type Cita } from '@/components/ui/CitaCliente';
 import { EnlaceFlecha } from '@/components/ui/CtaButton';
 import { CtaLlamada } from '@/components/ui/CtaLlamada';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { HeroFoto } from '@/components/ui/HeroFoto';
 import { ListaIncluye } from '@/components/ui/ListaIncluye';
 import { Logos } from '@/components/ui/Logos';
 import { ParaQuien } from '@/components/ui/ParaQuien';
 import { Precio } from '@/components/ui/Precio';
 import { Encabezado, Seccion } from '@/components/ui/Seccion';
+import { fichaServicio, migas } from '@/lib/datos-estructurados';
+import { metadatosPagina } from '@/lib/metadatos';
 import { INMERSION_DIAS, PRECIOS } from '@/lib/precios-servicios';
 import { CUPO_INMERSION } from '@/lib/servicios';
 
-export const metadata: Metadata = {
-    title: 'Aceleración Comercial: 5 días en tu empresa | Hugo Herrera',
-    description:
-        'Entreno a tus jefes de ventas y a tus vendedores en tu empresa durante 5 días y te acompaño 3 meses. Garantía por contrato: +10% de facturación o te devuelvo tu inversión.',
-};
+const descripcion =
+    'Entreno a tus jefes de ventas y a tus vendedores en tu empresa durante 5 días y te acompaño 3 meses. Garantía por contrato: +10% de facturación o te devuelvo tu inversión.';
+
+export const metadata: Metadata = metadatosPagina({
+    ruta: '/servicios/aceleracion-comercial',
+    titulo: 'Aceleración Comercial: 5 días en tu empresa | Hugo Herrera',
+    descripcion,
+    vistaPrevia: 'aceleracion-comercial',
+});
+
+const fichas = [
+    fichaServicio({ nombre: 'Aceleración Comercial', descripcion, ruta: '/servicios/aceleracion-comercial', monto: PRECIOS.programaAceleracion }),
+    migas(['Servicios', '/servicios'], ['Aceleración Comercial', '/servicios/aceleracion-comercial']),
+];
 
 const sintomas = [
     { titulo: 'Tus vendedores te preguntan todo.', texto: 'Pasas el día resolviendo sus dudas y no te queda tiempo para hacer crecer la empresa.' },
@@ -64,6 +76,7 @@ const citas: Cita[] = [
 export default function AceleracionComercialPage() {
     return (
         <>
+            <DatosEstructurados datos={fichas} />
             <HeroFoto
                 titulo="Cinco días en tu empresa. Un equipo que vende distinto."
                 texto="Entreno a tus jefes y a tus vendedores con llamadas reales, y sigo contigo 3 meses. Si tu equipo no factura al menos 10% más, te devuelvo tu inversión."

@@ -1,13 +1,15 @@
 // app/politica-de-privacidad/page.tsx
 import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/legal/PaginaLegal";
+import { metadatosPagina } from "@/lib/metadatos";
 
-export const metadata: Metadata = {
-    title: "Política de Privacidad | Hugo Herrera Coach",
-    description:
+export const metadata: Metadata = metadatosPagina({
+    ruta: "/politica-de-privacidad",
+    titulo: "Política de Privacidad | Hugo Herrera Coach",
+    descripcion:
         "Cómo recopilamos, usamos y protegemos tus datos personales. Información sobre comunicaciones comerciales, cookies, derechos ARCO y RGPD.",
-    alternates: { canonical: "/politica-de-privacidad" },
-};
+    vistaPrevia: "inicio",
+});
 
 const LAST_UPDATED = "19 de agosto de 2025";
 const CONTACT_EMAIL = "soporte@hugoherreracoach.com";

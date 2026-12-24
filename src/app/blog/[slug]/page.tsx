@@ -14,9 +14,12 @@ import { CustomBlockquote } from '@/components/blog/mdx/CustomBlockquote';
 import { CustomImage } from '@/components/blog/mdx/CustomImage';
 import { InfoBox } from '@/components/blog/mdx/InfoBox';
 import { CtaButton, EnlaceFlecha } from '@/components/ui/CtaButton';
+import { DatosEstructurados } from '@/components/ui/DatosEstructurados';
 import { ListaIncluye } from '@/components/ui/ListaIncluye';
 import { Seccion } from '@/components/ui/Seccion';
 import { posts } from '@/lib/blog-posts';
+import { fichaArticulo, migas } from '@/lib/datos-estructurados';
+import { SITIO } from '@/lib/metadatos';
 
 interface PostPageProps {
     params: Promise<{ slug: string }>;
@@ -52,10 +55,13 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
     const { slug } = await params;
     const post = posts.find((p) => p.slug === slug);
     if (!post) return {};
+    const ruta = `/blog/${post.slug}`;
     return {
         title: `${post.title} | Hugo Herrera`,
         description: post.description,
-        openGraph: { title: post.title, description: post.description, type: 'article', publishedTime: post.publishedAt, images: [post.image] },
+        alternates: { canonical: ruta },
+        openGraph: { title: post.title, description: post.description, url: ruta, siteName: 'Hugo Herrera', locale: 'es_PE', type: 'article', publishedTime: post.publishedAt, images: [post.image] },
+        twitter: { card: 'summary_large_image', title: post.title, description: post.description, images: [post.image] },
     };
 }
 
@@ -67,6 +73,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
     return (
         <>
+            <DatosEstructurados datos={[fichaArticulo(post), migas(['Blog', '/blog'], [post.title, `/blog/${post.slug}`])]} />
             <div className="hilo pointer-events-none fixed inset-x-0 top-16 z-40 h-1 origin-left scale-x-0 bg-marca lg:top-[72px]" aria-hidden="true" />
 
             <article>
@@ -79,7 +86,7 @@ export default async function PostPage({ params }: PostPageProps) {
                         </p>
                     </div>
                     <div className="relative mx-auto mt-9 aspect-[4/3] max-w-[75rem] overflow-hidden sm:aspect-[16/8] lg:mt-14 lg:rounded-t-[2.5rem]">
-                        <Image src={post.image} alt="" fill priority sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" />
+                        <Image src={post.image} alt="" fill priority fetchPriority="high" sizes="(min-width: 1200px) 1200px, 100vw" className="object-cover" />
                     </div>
                 </header>
 
@@ -95,7 +102,7 @@ export default async function PostPage({ params }: PostPageProps) {
 
                         <div className="mt-14 border-t border-linea pt-8">
                             <h2 className="mb-4 text-lg font-bold">¿A quién le serviría leer esto?</h2>
-                            <Compartir titulo={post.title} url={`https://www.hugoherreracoach.com/blog/${post.slug}`} />
+                            <Compartir titulo={post.title} url={`${SITIO}/blog/${post.slug}`} />
                         </div>
 
                         <div className="mt-10 flex items-center gap-5 border-t border-linea pt-8">
